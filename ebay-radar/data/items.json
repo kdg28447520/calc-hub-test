@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-29T07:27:34+09:00",
+ "generatedAt": "2026-11-29T07:30:24+09:00",
  "fx": 1335.09,
  "ebayKrwPerUsd": 1335.78,
  "ebayCollectedAt": "2026-11-18T01:03:49+09:00",
@@ -7,7 +7,7 @@
   "에누리": 31
  },
  "carriedOver": 6,
- "carriedFrom": "2026-11-29T07:26:04+09:00",
+ "carriedFrom": "2026-11-25T07:05:40+09:00",
  "counts": {
   "total": 37,
   "profit": 13,
@@ -218,7 +218,7 @@
    "cat": "캐릭터·수집품",
    "weight": 380,
    "buy": 46480,
-   "buyMedian": 52620,
+   "buyMedian": 48320,
    "buyName": "[포켓몬스터] 포켓몬카드 스칼렛바이올렛 확장팩 화이트플레어 1박스 20팩 총 140개입",
    "buyShop": "에누리",
    "krUrl": "https://www.enuri.com/move/Redirect.jsp?type=ex&cmd=move_31918988308&pl_no=31918988308",
@@ -442,7 +442,7 @@
    "bepKrw": 62134,
    "verdict": "위험",
    "buyStale": true,
-   "buyAsOf": "2026-11-29T07:26:04+09:00"
+   "buyAsOf": "2026-11-25T07:05:40+09:00"
   },
   {
    "key": "pkm-sv11b",
@@ -509,7 +509,7 @@
    "bepKrw": 90274,
    "verdict": "적자",
    "buyStale": true,
-   "buyAsOf": "2026-11-29T07:26:04+09:00"
+   "buyAsOf": "2026-11-25T07:05:40+09:00"
   },
   {
    "key": "ateez-v3-oppas",
@@ -642,7 +642,7 @@
    "bepKrw": 34494,
    "verdict": "적자",
    "buyStale": true,
-   "buyAsOf": "2026-11-29T07:26:04+09:00"
+   "buyAsOf": "2026-11-25T07:05:40+09:00"
   },
   {
    "key": "pkm-m3",
@@ -676,7 +676,7 @@
    "bepKrw": 56240,
    "verdict": "적자",
    "buyStale": true,
-   "buyAsOf": "2026-11-29T07:26:04+09:00"
+   "buyAsOf": "2026-11-25T07:05:40+09:00"
   },
   {
    "key": "rl-sun-ideaseller",
@@ -710,7 +710,7 @@
    "bepKrw": 23759,
    "verdict": "적자",
    "buyStale": true,
-   "buyAsOf": "2026-11-29T07:26:04+09:00"
+   "buyAsOf": "2026-11-25T07:05:40+09:00"
   },
   {
    "key": "ateez-keyring",
@@ -1074,7 +1074,7 @@
    "bepKrw": 34494,
    "verdict": "적자",
    "buyStale": true,
-   "buyAsOf": "2026-11-29T07:26:04+09:00"
+   "buyAsOf": "2026-11-25T07:05:40+09:00"
   },
   {
    "key": "pkm-sv10",
