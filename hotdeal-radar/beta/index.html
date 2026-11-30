@@ -193,7 +193,7 @@ img{display:block;max-width:100%}
   display:grid;place-items:center;
 }
 .art-emoji{
-  font-size:clamp(38px,4.2vw,56px);line-height:1;
+  font-size:clamp(40px,4.6vw,62px);line-height:1;
   filter:drop-shadow(0 6px 12px rgba(0,0,0,.10));
   transform:rotate(-4deg);
 }
@@ -217,16 +217,18 @@ img{display:block;max-width:100%}
 .heart{
   position:absolute;top:8px;right:8px;z-index:6;
   width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
-  color:#fff;transition:transform .12s ease;
+  background:rgba(255,255,255,.86);box-shadow:0 1px 4px rgba(0,0,0,.18);
+  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+  color:#fff;transition:transform .12s ease,background .15s ease;
 }
 .heart svg{
-  width:24px;height:24px;fill:rgba(34,34,34,.42);stroke:#fff;stroke-width:1.8;stroke-linejoin:round;
-  filter:drop-shadow(0 1px 3px rgba(0,0,0,.35));transition:fill .15s ease,stroke .15s ease;
+  width:22px;height:22px;fill:none;stroke:#444;stroke-width:2;stroke-linejoin:round;
+  transition:fill .15s ease,stroke .15s ease;
 }
 .heart:hover{transform:scale(1.08)}
-.heart:hover svg{fill:rgba(34,34,34,.6)}
-.heart.on svg{fill:var(--coral);stroke:#fff}
-.heart:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+.heart:hover svg{fill:#e8e8e8}
+.heart.on svg{fill:var(--coral);stroke:var(--coral)}
+.heart:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 
 .body{padding:11px 2px 0}
 .meta{
@@ -805,12 +807,10 @@ img{display:block;max-width:100%}
   var HEART = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 27.5s-9.5-6.1-9.5-13A5.4 5.4 0 0 1 16 10.6a5.4 5.4 0 0 1 9.5 3.9c0 6.9-9.5 13-9.5 13z"/></svg>';
 
   function badgesFor(d) {
-    var out = [];
-    var hot = (d.r || 0) >= 8 || (d.v || 0) >= 3000 || (d.c || 0) >= 15;
-    if (hot) out.push('<span class="badge hot">HOT</span>');
-    if (!hot && timeMs(d) && NOW - timeMs(d) < 90 * 60e3) out.push('<span class="badge new">NEW</span>');
-    if (isFreeShip(d)) out.push('<span class="badge">무료배송</span>');
-    return out.slice(0, 2).join('');
+    if ((d.r || 0) >= 8 || (d.v || 0) >= 3000 || (d.c || 0) >= 15) return '<span class="badge hot">HOT</span>';
+    if (timeMs(d) && NOW - timeMs(d) < 90 * 60e3) return '<span class="badge new">NEW</span>';
+    if (isFreeShip(d)) return '<span class="badge">무료배송</span>';
+    return '';
   }
 
   function statsHTML(d) {
@@ -840,7 +840,6 @@ img{display:block;max-width:100%}
             img +
             '<div class="art" style="--c1:' + art.c1 + ';--c2:' + art.c2 + '">' +
               '<span class="art-emoji">' + emoji + '</span>' +
-              '<span class="art-word">' + esc(art.label) + '</span>' +
             '</div>' +
             '<div class="badges">' + badgesFor(d) + '</div>' +
             '<span class="src-chip">' + esc(d.sl || '기타') + '</span>' +
@@ -853,7 +852,8 @@ img{display:block;max-width:100%}
               (dis ? '<span class="old">' + won(dis.orig) + '원</span>' : '') +
               (m.none ? '<span class="noprice">가격 미표기</span>' : '<span class="price">' + esc(m.text) + '</span>') +
               (m.sub ? '<span class="approx">' + esc(m.sub) + '</span>' : '') +
-              (dis ? '<span class="pct">' + dis.pct + '%↓</span>' : '<span class="ship">' + (isFreeShip(d) ? '' : '') + '</span>') +
+              (dis ? '<span class="pct">' + dis.pct + '%↓</span>' : '') +
+              (isFreeShip(d) ? '<span class="ship">무료배송</span>' : '') +
               '<span class="stats">' + statsHTML(d) + '</span>' +
             '</div>' +
           '</div>' +
@@ -880,7 +880,6 @@ img{display:block;max-width:100%}
           '<div class="cover">' +
             '<div class="art" style="--c1:#FFF3F6;--c2:#FFD7E1">' +
               '<span class="art-emoji">' + eventEmoji(e.category) + '</span>' +
-              '<span class="art-word">' + esc(e.category || '경품') + '</span>' +
             '</div>' +
             '<div class="badges">' + eventBadge(e) + (e.easy ? '<span class="badge new">간편</span>' : '') + '</div>' +
             '<span class="src-chip">' + esc(e.sourceLabel || '경품') + '</span>' +
