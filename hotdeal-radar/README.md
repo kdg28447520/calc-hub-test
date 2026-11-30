@@ -16,6 +16,9 @@
 | `build.py` | 위 셋 + JSON 데이터를 **단일 `dist/index.html`** 로 묶음 |
 | `dist/` | 빌드 결과(로컬 미리보기용 JSON 사본 포함) |
 
+상품 사진은 원 판매처·게시판 CDN 주소를 그대로 쓰고(아카라이브·딜바다는 `hotdeal-radar/img/`에 받아 둔 사본),
+`<img referrerPolicy="no-referrer">` + `onerror` 폴백으로 리퍼러 차단이나 사라진 사진이면 카테고리 그래픽 카드로 바뀝니다.
+
 ## 빌드
 
 ```bash
@@ -24,7 +27,8 @@ python3 hotdeal-web/build.py                        # dist/index.html 생성
 python3 toss-hotdeal-app/tools/publish_pages.py --web hotdeal-web/dist --verify
 ```
 
-`publish_pages.py`는 기본이 **데이터 두 파일만** push하고, `--web`을 줄 때만 `index.html`·`README.md`를 함께 올립니다.
+`publish_pages.py`는 데이터 두 파일(hotdeals.json·events.json)과 **캐시 사진 폴더(`hotdeal-radar/img/`)** 를 함께 push하고,
+`--web`을 줄 때만 `index.html`·`README.md`도 올립니다. 사진을 빼려면 `--no-images`.
 (예전 화면 자산을 지우지 않도록 stage 경로를 명시합니다.)
 
 ## 화면
