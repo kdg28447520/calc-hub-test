@@ -706,15 +706,14 @@ main{max-width:1080px;margin:0 auto;padding:14px 14px 28px}
 <input type="file" id="jsonInput" accept=".json,application/json" hidden>
 <script>
 /* ============================================================
-   남부사무소 현장별 자재 및 공도구 대장 v2.2.1
+   남부사무소 현장별 자재 및 공도구 대장 v2.2.2
    - 홈 = 전체 현장 / 1차 분류 = 전체 · 자재 · 공도구
-   - 기본 주소로 열면 남부사무소 허브에 자동 연결 (코드 입력 불필요)
+   - 그룹 코드를 직접 입력해야 입장 (기본 허브 자동 연결 없음)
    - Firestore: roster(허브 문서) + site_bundles(현장별 1문서)
      → 앱 1회 오픈 시 읽기 약 44건 (자재 1건당 문서 1개 방식 대비 30배 절감)
    ============================================================ */
 const FIREBASE_CONFIG = { apiKey: "AIzaSyCN9LyshsUC0AehLAS6gm_YkyL3K4XjFBw", authDomain: "field-ledger-as.firebaseapp.com", projectId: "field-ledger-as", storageBucket: "field-ledger-as.firebasestorage.app", messagingSenderId: "866919381494", appId: "1:866919381494:web:782c2024b19ea3187e2fd7" };
-const APP_VERSION = '2.2.1';
-const DEFAULT_HUB = 'FL-G5JRK9'; // 남부사무소 현장별 자재 및 공도구 대장 (기본 주소 = 이 허브)
+const APP_VERSION = '2.2.2';
 const DB_NAME = 'field_ledger_v2';
 const SETTINGS_KEY = 'fieldLedger.settings.v2';
 const HUB_KEY = 'fieldLedger.hub.v2';
@@ -2224,10 +2223,10 @@ async function boot() {
       hub = normHubCode((saved && saved.code) || '');
     } catch (e) {}
   }
-  // 2) 저장된 코드도 없으면 남부사무소 기본 허브로 바로 연결 (?hub= 로 지정한 경우 그쪽 우선)
-  if (!hub) hub = DEFAULT_HUB;
+  // 2) 저장된 코드도 없으면 그룹 코드를 직접 입력해야 한다 (2026-12-01 보안 조치: 기본 허브 자동 연결 제거)
+  //    코드가 없으면 캐시도 쓰지 않고 입장 화면만 보여준다.
   const cachedHub = localStorage.getItem(CACHEHUB_KEY) || '';
-  const cacheUsable = !hub || !cachedHub || cachedHub === hub;
+  const cacheUsable = !!hub && (!cachedHub || cachedHub === hub);
   if (cacheUsable) {
     try { const cached = JSON.parse(localStorage.getItem(ROSTER_KEY) || 'null'); if (Array.isArray(cached)) state.roster = cached; } catch (e) {}
     const cachedBundles = await Store.all('bundles');

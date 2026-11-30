@@ -1,4 +1,4 @@
-const CACHE = 'field-ledger-v2.2.1';
+const CACHE = 'field-ledger-v2.2.2';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './samples/tile-self.jpg', './samples/tile-ceramic.jpg', './samples/gypsum.jpg'];
 
 self.addEventListener('install', (e) => {
