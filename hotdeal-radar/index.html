@@ -844,6 +844,9 @@ img{display:block;max-width:100%}
     var art = isOverseas(d) ? DEAL_CAT_MAP.overseas : cat;
     var dis = discount(d);
     var fav = favs.has(d.uid);
+    var hot = (d.r || 0) >= 8 || (d.v || 0) >= 3000 || (d.c || 0) >= 15;
+    var fresh = !hot && timeMs(d) && NOW - timeMs(d) < 90 * 60e3;
+    var shipText = isFreeShip(d) && (hot || fresh);   // 배지가 '무료배송'일 때는 가격 옆에 또 쓰지 않는다
     var emoji = emojiForDeal(d);
     var img = d.img
       ? '<img class="cover-img" src="' + esc(d.img) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">'
@@ -868,7 +871,7 @@ img{display:block;max-width:100%}
               (m.none ? '<span class="noprice">가격 미표기</span>' : '<span class="price">' + esc(m.text) + '</span>') +
               (m.sub ? '<span class="approx">' + esc(m.sub) + '</span>' : '') +
               (dis ? '<span class="pct">' + dis.pct + '%↓</span>' : '') +
-              (isFreeShip(d) ? '<span class="ship">무료배송</span>' : '') +
+              (shipText ? '<span class="ship">무료배송</span>' : '') +
               '<span class="stats">' + statsHTML(d) + '</span>' +
             '</div>' +
           '</div>' +
