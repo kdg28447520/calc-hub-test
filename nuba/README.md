@@ -97,6 +97,15 @@ Vercel 은 `api/*.js` 파일마다 람다를 따로 띄워 메모리를 공유�
 - **도메인을 연결하면** canonical·og:url·sitemap·robots의 주소를 한 번에 바꿔야 합니다:
   `grep -rl 'nuba-kdg2844-8355s-projects.vercel.app' . | xargs sed -i 's/nuba-kdg2844-8355s-projects.vercel.app/새도메인/g'`
 
+## 방문 분석 (Vercel Web Analytics)
+
+- 2026-11-30 Vercel 프로젝트 `nuba` 에 Web Analytics 활성화. **Hobby 무료 한도**(월 50,000 이벤트, 30일 보관, 커스텀 이벤트는 Pro 전용) 안에서만 씁니다.
+- 코드: `index`·`about`·`contact`·`faq`·`guide`·`privacy`·`terms` 7개 HTML 의 `<head>` 에 `window.va` 스텁 + `/_vercel/insights/script.js` 로더. 정적 HTML 구현이라 `@vercel/analytics` 패키지 설치는 필요 없습니다.
+- 토스 미니앱(`*.tossmini.com`)은 토스 번들에서도 로더를 띄우지 않습니다 — 미니앱은 vercel.app 밖이라 집계 대상이 아니고, 404 요청만 생기기 때문입니다.
+- 보는 곳: Vercel 대시보드 → `nuba` → **Analytics** (방문자·페이지뷰·유입 경로·국가·기기·페이지).
+- 확인법: 사이트를 열고 개발자도구 Network 에서 `/_vercel/insights/script.js`(200)와 `/_vercel/insights/view` 요청이 보이면 정상입니다. 서버 라우트(`/_vercel/insights/*`)는 **활성화 이후 첫 배포부터** 생기므로, 그 전 배포본에서 404가 나오는 것은 정상입니다.
+- 쿠키를 쓰지 않고 개인정보를 저장하지 않습니다(개인정보처리방침 5항 '방문 통계'에 같은 내용을 적었습니다).
+
 ## 웹 무료 비교 하루 2회 → 토스 앱 유도 (일반 웹만)
 
 당근·스레드에서 웹으로 들어온 사람이 웹에서만 머무르지 않고 **앱인토스「누빠」(`https://minion.toss.im/BjrRrzxA`)** 로 이어지게 하는 장치입니다.
