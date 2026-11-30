@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>핫딜 레이더 데이터 현황</title>
+<style>
+  :root { color-scheme: light; }
+  body { margin:0; padding:24px 18px 60px; font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; background:#F2F4F6; color:#191F28; }
+  h1 { font-size:20px; margin:0 0 4px; }
+  p.sub { margin:0 0 20px; color:#6B7684; font-size:13px; }
+  .card { background:#fff; border-radius:16px; padding:16px 18px; margin-bottom:12px; }
+  .row { display:flex; justify-content:space-between; align-items:baseline; padding:7px 0; border-bottom:1px solid #F2F4F6; font-size:14px; }
+  .row:last-child { border-bottom:0; }
+  .row b { font-size:15px; }
+  .muted { color:#8B95A1; font-size:12px; }
+  a { color:#3182F6; text-decoration:none; font-size:13px; }
+  code { background:#F2F4F6; padding:2px 6px; border-radius:6px; font-size:12px; }
+  .err { color:#F04452; }
+</style>
+</head>
+<body>
+  <h1>핫딜 레이더 데이터 현황</h1>
+  <p class="sub">앱인토스 미니앱 <code>hotdeal-radar</code>가 읽는 공개 JSON입니다.</p>
+
+  <div class="card" id="deals">
+    <div class="row"><span>hotdeals.json</span><a href="./hotdeals.json">열기</a></div>
+    <div class="row"><span>수집 시각</span><b id="deal-time">…</b></div>
+    <div class="row"><span>오늘 신규</span><b id="deal-today">…</b></div>
+    <div class="row"><span>전체(최근 14일)</span><b id="deal-total">…</b></div>
+    <div class="row"><span>파일 크기</span><b id="deal-size">…</b></div>
+  </div>
+
+  <div class="card" id="events">
+    <div class="row"><span>events.json</span><a href="./events.json">열기</a></div>
+    <div class="row"><span>수집 시각</span><b id="ev-time">…</b></div>
+    <div class="row"><span>진행중 경품</span><b id="ev-count">…</b></div>
+    <div class="row"><span>파일 크기</span><b id="ev-size">…</b></div>
+  </div>
+
+  <p class="muted">매일 06·08·12·19시 수집 후 자동 갱신됩니다. 화면을 새로 고치면 최신 값이 보입니다.</p>
+
+<script>
+const fmt = n => n == null ? '—' : n.toLocaleString('ko-KR');
+async function head(url) {
+  try { const r = await fetch(url + '?t=' + Date.now(), { cache:'no-store' }); const t = await r.text();
+    return { json: JSON.parse(t), size: new Blob([t]).size }; } catch (e) { return { error: e.message }; }
+}
+(async () => {
+  const d = await head('./hotdeals.json');
+  if (d.error) { document.querySelector('#deals').insertAdjacentHTML('beforeend','<div class="row err">불러오기 실패: '+d.error+'</div>'); }
+  else {
+    document.getElementById('deal-time').textContent = d.json.generated_at_kr || d.json.generated_at || '—';
+    document.getElementById('deal-today').textContent = fmt(d.json.today) + '건';
+    document.getElementById('deal-total').textContent = fmt(d.json.total_db) + '건 / 목록 ' + fmt((d.json.deals||[]).length) + '건';
+    document.getElementById('deal-size').textContent = (d.size/1024).toFixed(0) + ' KB';
+  }
+  const e = await head('./events.json');
+  if (e.error) { document.querySelector('#events').insertAdjacentHTML('beforeend','<div class="row err">불러오기 실패: '+e.error+'</div>'); }
+  else {
+    document.getElementById('ev-time').textContent = e.json.generatedAt || '—';
+    document.getElementById('ev-count').textContent = fmt((e.json.events||[]).length) + '건';
+    document.getElementById('ev-size').textContent = (e.size/1024).toFixed(0) + ' KB';
+  }
+})();
+</script>
+</body>
+</html>
