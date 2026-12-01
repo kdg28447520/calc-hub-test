@@ -321,6 +321,23 @@
           </div>
         </div>
 
+        <!-- 집·회사 단골 경로 저장 패널 -->
+        <div id="hcPanel" class="hidden bg-white border border-[#E8EAEC] rounded-lg p-2.5 shadow-lg space-y-2 z-20">
+          <div class="flex items-center justify-between pb-1.5 border-b border-[#F0F1F2]">
+            <span class="text-[11px] font-bold text-[#131416]" id="hcPanelTitle">🏠 집 위치 저장</span>
+            <button type="button" onclick="closeHcPanel()" class="text-[11px] text-[#8A8C8E] hover:text-[#131416]">닫기 ✕</button>
+          </div>
+          <div class="space-y-2">
+            <div class="grid grid-cols-2 gap-1.5" id="hcSourceBtns"></div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" id="btnHcSave" onclick="commitHc()" class="flex-1 py-1.5 rounded-md bg-[#131416] hover:bg-[#2C2E33] text-white text-[11px] font-bold transition-all">저장</button>
+              <button type="button" onclick="closeHcPanel()" class="px-3 py-1.5 rounded-md bg-white border border-[#E8EAEC] text-[11px] font-semibold text-[#5D5F60] hover:text-[#131416] transition-all">취소</button>
+              <button type="button" id="btnHcClear" onclick="clearHc()" class="hidden px-2 py-1.5 rounded-md bg-white border border-[#E8EAEC] text-[11px] font-semibold text-[#C4242A] hover:border-[#C4242A] transition-all">지우기</button>
+            </div>
+            <p class="text-[10px] leading-relaxed text-[#8A8C8E]">지금 적힌 출발지·도착지 중 하나를 골라 저장하세요. 집·회사를 모두 저장하면 탭 한 번으로 출퇴근 비교가 바로 시작됩니다.</p>
+          </div>
+        </div>
+
         <!-- Preset destination chips (each runs a live search) -->
         <div class="search-pills-row flex items-center gap-1.5 overflow-x-auto hide-scrollbar pt-1" id="presetChips"></div>
       </div>
@@ -358,7 +375,19 @@
           <span id="statusLine">–</span>
         </div>
         <p id="freeRemainLine" class="hidden px-1 text-[10.5px] font-semibold text-[#3182F6] leading-tight"></p>
+        <p id="savedSummaryLine" class="hidden px-1 pb-1 text-[10.5px] font-semibold text-[#1E7B4F] leading-tight"></p>
         <div id="rows"></div>
+
+        <!-- 리뷰 유도 — 앱인토스에서 출발하기 3회 이상 쓴 유저에게 1회만 조용히 -->
+        <div id="reviewPrompt" class="hidden mt-1 rounded-lg border border-[#E8EAEC] bg-white p-2.5 shadow-sm">
+          <p class="text-[11.5px] font-semibold text-[#131416] leading-snug">누빠, 도움이 되셨나요?</p>
+          <p class="text-[10.5px] leading-relaxed text-[#5D5F60] pt-0.5">별점 하나만 남겨주시면 다른 운전자들이 누빠를 찾는 데 큰 도움이 됩니다.</p>
+          <div class="flex items-center gap-1.5 pt-2">
+            <button type="button" id="btnReviewGo" class="flex-1 h-8 rounded-md bg-[#131416] hover:bg-[#2C2E33] text-white text-[11px] font-bold transition-all">별점 남기기</button>
+            <button type="button" id="btnReviewLater" class="px-2.5 h-8 rounded-md bg-white border border-[#E8EAEC] text-[11px] font-semibold text-[#5D5F60] hover:text-[#131416] transition-all">나중에</button>
+          </div>
+        </div>
+
         <p class="api-note text-[10px] leading-relaxed text-[#8A8C8E] px-1 pt-1">
           카카오모빌리티 · SK TMAP · 네이버 Directions 5 실시간 호출
         </p>
@@ -520,7 +549,8 @@
     dest:   { lat: 37.4981, lng: 127.0280, name: '서울 강남역 (2호선·신분당선)' },
     activeNavi: 'tmap',
     results: null,
-    busy: false
+    busy: false,
+    savingsCounted: false
   };
 
   /* ============================================================
@@ -731,6 +761,10 @@
     if (!wrap) return;
     wrap.innerHTML = '';
 
+    /* 집·회사 단골 경로 칩은 즐겨찾기보다 앞에 둔다 (같은 줄을 쓴다) */
+    wrap.appendChild(hcChipEl('home'));
+    wrap.appendChild(hcChipEl('company'));
+
     const add = document.createElement('button');
     add.type = 'button';
     add.id = 'btnFavAdd';
@@ -740,10 +774,6 @@
     wrap.appendChild(add);
 
     if (!favorites.length) {
-      const hint = document.createElement('span');
-      hint.className = 'shrink-0 text-[10px] text-[#8A8C8E] whitespace-nowrap pl-0.5';
-      hint.innerText = '자주 가는 곳을 저장해 두면 한 번에 비교';
-      wrap.appendChild(hint);
       return;
     }
 
@@ -895,6 +925,286 @@
     } finally {
       btn.disabled = false; btn.classList.remove('opacity-60'); btn.innerText = original;
     }
+  }
+
+  /* ---------- 집 / 회사 단골 경로 (localStorage: this device only) ---------- */
+  const HC_KEY = 'nuba_home_company_v1';
+  const HC_META = {
+    home:    { icon: '🏠', label: '집',   panel: '🏠 집 위치 저장' },
+    company: { icon: '🏢', label: '회사', panel: '🏢 회사 위치 저장' }
+  };
+  let hc = loadHc();
+  let hcTarget = 'home';
+  let hcSource = 'dest';
+
+  function loadHc() {
+    const out = {};
+    try {
+      const raw = JSON.parse(localStorage.getItem(HC_KEY) || '{}');
+      ['home', 'company'].forEach(k => {
+        const v = raw && raw[k];
+        if (v && typeof v.name === 'string' && isFinite(v.lat) && isFinite(v.lng)) {
+          out[k] = { name: v.name, lat: Number(v.lat), lng: Number(v.lng) };
+        }
+      });
+    } catch (e) { /* 깨진 값이면 비어 있는 상태로 시작 */ }
+    return out;
+  }
+
+  function persistHc() {
+    try { localStorage.setItem(HC_KEY, JSON.stringify(hc)); return true; }
+    catch (e) { toast('이 브라우저에서는 집·회사를 저장할 수 없습니다.'); return false; }
+  }
+
+  /* 칩: 🏠 집 · 🏢 회사 — 누르면 출퇴근 비교, 길게 누르면 위치 다시 설정 */
+  function hcChipEl(kind) {
+    const meta = HC_META[kind];
+    const place = hc[kind];
+    const otherKind = kind === 'home' ? 'company' : 'home';
+    const other = hc[otherKind];
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.dataset.hc = kind;
+    b.className = 'shrink-0 flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-semibold transition-all ' +
+      (place
+        ? 'bg-white text-[#131416] border border-[#E8EAEC] hover:border-[#CDCED1]'
+        : 'bg-white text-[#5D5F60] border border-dashed border-[#CDCED1] hover:text-[#131416] hover:border-[#131416]');
+    b.innerHTML = `<span class="text-[12px] leading-none">${meta.icon}</span><span>${meta.label}</span>` +
+      (place
+        ? (other ? '<span class="text-[9px] font-bold text-[#1E7B4F] leading-none">↔</span>' : '')
+        : '<span class="text-[9px] font-bold text-[#8A8C8E] leading-none">설정</span>');
+    b.title = place
+      ? `${place.name} — ${other ? (kind === 'home' ? '집→회사' : '회사→집') + ' 바로 비교' : '여기서 출발 바로 비교'}, 길게 누르면 다시 설정`
+      : `${meta.label} 위치를 한 번만 저장해 두면 탭 한 번으로 출퇴근 비교`;
+    bindHcPress(b, kind);
+    return b;
+  }
+
+  function bindHcPress(el, kind) {
+    let timer = null, longFired = false;
+    const clearTimer = () => { if (timer) { clearTimeout(timer); timer = null; } };
+    el.addEventListener('pointerdown', e => {
+      if (e.button != null && e.button !== 0) return;
+      longFired = false;
+      clearTimer();
+      timer = setTimeout(() => { timer = null; longFired = true; openHcPanel(kind); }, 520);
+    });
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => el.addEventListener(ev, clearTimer));
+    el.addEventListener('contextmenu', e => e.preventDefault());
+    el.addEventListener('click', e => {
+      if (longFired) { longFired = false; e.preventDefault(); e.stopPropagation(); return; }
+      applyHcRoute(kind);
+    });
+  }
+
+  function applyHcRoute(kind) {
+    const place = hc[kind];
+    if (!place) { openHcPanel(kind); return; }
+    const otherKind = kind === 'home' ? 'company' : 'home';
+    const other = hc[otherKind];
+    state.origin = { lat: place.lat, lng: place.lng, name: place.name };
+    document.getElementById('inputOrigin').value = place.name;
+    if (other) {
+      state.dest = { lat: other.lat, lng: other.lng, name: other.name };
+      document.getElementById('inputDest').value = other.name;
+      toast(`${HC_META[kind].label} → ${HC_META[otherKind].label} 출퇴근 비교`);
+    } else {
+      toast(`${HC_META[kind].label}에서 출발 · ${favShortName(state.dest.name)}까지 비교`);
+    }
+    hidePoiDropdown();
+    closeHcPanel();
+    executeRouteSearch();
+  }
+
+  function openHcPanel(kind) {
+    hcTarget = kind;
+    hidePoiDropdown();
+    closeFavPanel();
+    hcSource = currentPlace('dest') ? 'dest' : (currentPlace('origin') ? 'origin' : 'dest');
+    document.getElementById('hcPanelTitle').innerText = HC_META[kind].panel;
+    document.getElementById('btnHcClear').classList.toggle('hidden', !hc[kind]);
+    renderHcSourceBtns();
+    document.getElementById('hcPanel').classList.remove('hidden');
+  }
+
+  function closeHcPanel() {
+    const p = document.getElementById('hcPanel');
+    if (p) p.classList.add('hidden');
+  }
+
+  function renderHcSourceBtns() {
+    const box = document.getElementById('hcSourceBtns');
+    if (!box) return;
+    box.innerHTML = '';
+    [['dest', '도착'], ['origin', '출발']].forEach(pair => {
+      const role = pair[0], tag = pair[1];
+      const label = currentPlace(role);
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'text-left px-2 py-1.5 rounded-md border transition-all min-w-0 ' +
+        (hcSource === role ? 'border-[#131416] bg-[#131416] text-white'
+                           : 'border-[#E8EAEC] bg-white text-[#5D5F60] hover:border-[#CDCED1]') +
+        (label ? '' : ' opacity-40 cursor-not-allowed');
+      b.disabled = !label;
+      b.innerHTML = `<div class="text-[10px] font-bold opacity-80">${tag}</div><div class="text-[11px] font-semibold truncate">${escapeHtml(label ? favShortName(label) : '비어 있음')}</div>`;
+      b.onclick = () => {
+        if (!label || hcSource === role) return;
+        hcSource = role;
+        renderHcSourceBtns();
+      };
+      box.appendChild(b);
+    });
+  }
+
+  async function commitHc() {
+    const placeText = currentPlace(hcSource);
+    if (!placeText) { toast('장소가 비어 있어요. 먼저 출발지나 도착지를 정해 주세요.'); return; }
+    const btn = document.getElementById('btnHcSave');
+    const original = btn.innerText;
+    btn.disabled = true; btn.classList.add('opacity-60'); btn.innerText = '저장 중…';
+    try {
+      const found = await resolveFavoritePlace(hcSource, placeText);
+      if (!found) { toast('위치를 찾을 수 없습니다. 장소를 검색해 목록에서 선택해 주세요.'); return; }
+      hc[hcTarget] = { name: found.name, lat: found.lat, lng: found.lng };
+      if (!persistHc()) return;
+      const kind = hcTarget;
+      closeHcPanel();
+      renderFavChips();
+      toast(`'${HC_META[kind].label}' 위치로 저장했어요`);
+      if (hc.home && hc.company) {
+        state.origin = { lat: hc.home.lat, lng: hc.home.lng, name: hc.home.name };
+        state.dest = { lat: hc.company.lat, lng: hc.company.lng, name: hc.company.name };
+        document.getElementById('inputOrigin').value = hc.home.name;
+        document.getElementById('inputDest').value = hc.company.name;
+        executeRouteSearch();
+      }
+    } finally {
+      btn.disabled = false; btn.classList.remove('opacity-60'); btn.innerText = original;
+    }
+  }
+
+  function clearHc() {
+    if (!hc[hcTarget]) { closeHcPanel(); return; }
+    const label = HC_META[hcTarget].label;
+    delete hc[hcTarget];
+    if (!persistHc()) return;
+    closeHcPanel();
+    renderFavChips();
+    toast(`'${label}' 단골 경로를 지웠어요`);
+  }
+
+  /* ---------- 이번 달 아낀 시간·톨비 (localStorage: this device only) ---------- */
+  const SAVINGS_KEY = 'nuba_month_savings_v1';
+  const DEPART_KEY = 'nuba_depart_count_v1';
+  const REVIEW_KEY = 'nuba_review_prompted_v1';
+  let departMemory = 0;
+
+  function monthStamp() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+  }
+
+  function loadMonthSavings() {
+    const m = monthStamp();
+    try {
+      const s = JSON.parse(localStorage.getItem(SAVINGS_KEY) || 'null');
+      if (s && s.month === m) {
+        return {
+          month: m,
+          min: Math.max(0, +s.min || 0),
+          won: Math.max(0, +s.won || 0),
+          trips: Math.max(0, +s.trips || 0)
+        };
+      }
+    } catch (e) { /* 아래에서 새 달로 시작 */ }
+    return { month: m, min: 0, won: 0, trips: 0 };
+  }
+
+  let monthSavings = loadMonthSavings();
+
+  function persistMonthSavings() {
+    try { localStorage.setItem(SAVINGS_KEY, JSON.stringify(monthSavings)); } catch (e) { /* 저장이 막혀도 이번 화면은 갱신 */ }
+  }
+
+  function renderSavingsLine() {
+    const el = document.getElementById('savedSummaryLine');
+    if (!el) return;
+    if (monthSavings.month !== monthStamp()) monthSavings = loadMonthSavings();
+    if (!monthSavings.trips || (monthSavings.min === 0 && monthSavings.won === 0)) {
+      el.classList.add('hidden');
+      return;
+    }
+    el.classList.remove('hidden');
+    const parts = [];
+    if (monthSavings.min > 0) parts.push(`아낀 시간 ${monthSavings.min.toLocaleString()}분`);
+    if (monthSavings.won > 0) parts.push(`아낀 톨비 ${monthSavings.won.toLocaleString()}원`);
+    el.innerText = `이번 달 ${parts.join(' · ')}`;
+  }
+
+  /* 출발하기를 누른 순간 — 가장 느린 내비보다 아낀 시간, 가장 비싼 톨비보다 아낀 통행료를 이번 달에 쌓는다 */
+  function onDeparture() {
+    if (!state.results || state.savingsCounted) return;
+    const res = state.results;
+    const active = res[state.activeNavi];
+    if (!active || !active.ok) return;
+    const okKeys = Object.keys(NAVIS).filter(k => res[k] && res[k].ok);
+    if (!okKeys.length) return;
+    const slowestMin = Math.max.apply(null, okKeys.map(k => res[k].minutes));
+    const maxToll = Math.max.apply(null, okKeys.map(k => res[k].toll || 0));
+    monthSavings.min += Math.max(0, slowestMin - active.minutes);
+    monthSavings.won += Math.max(0, maxToll - (active.toll || 0));
+    monthSavings.trips += 1;
+    persistMonthSavings();
+    renderSavingsLine();
+    state.savingsCounted = true;
+    bumpDepartCount();
+  }
+
+  function bumpDepartCount() {
+    let n = departMemory;
+    try { n = parseInt(localStorage.getItem(DEPART_KEY) || '0', 10) || 0; } catch (e) { /* 메모리 카운트로 계속 */ }
+    n += 1;
+    departMemory = n;
+    try { localStorage.setItem(DEPART_KEY, String(n)); } catch (e) { /* 저장 실패해도 이번 판단은 이어간다 */ }
+    maybeShowReviewPrompt(n);
+  }
+
+  /* ---------- 리뷰 유도 (앱인토스 전용 · 3회 이상 출발한 유저에게 1회만) ---------- */
+  function reviewPromptDone() {
+    try { return localStorage.getItem(REVIEW_KEY) === '1'; } catch (e) { return false; }
+  }
+
+  function hideReviewPrompt() {
+    const el = document.getElementById('reviewPrompt');
+    if (el) el.classList.add('hidden');
+  }
+
+  function maybeShowReviewPrompt(count) {
+    if (!IS_TOSS_MINI || reviewPromptDone()) return;
+    const bridge = window.NUBA_TOSS || {};
+    if (!bridge.reviewSupported) return;      /* SDK 리뷰 요청을 지원하지 않는 토스 버전이면 조용히 넘어간다 */
+    if (count < 3) return;
+    const el = document.getElementById('reviewPrompt');
+    if (!el) return;
+    el.classList.remove('hidden');
+    /* 결과 목록 맨 아래에 생기므로, 누른 직후 바로 보이게 최소한만 스크롤한다 */
+    requestAnimationFrame(() => {
+      try { el.scrollIntoView({ block: 'nearest' }); } catch (e) { /* 스크롤 실패는 안내를 막지 않는다 */ }
+    });
+    try { localStorage.setItem(REVIEW_KEY, '1'); } catch (e) { /* 한 번 더 보일 수는 있음 */ }
+  }
+
+  function bindReviewButtons() {
+    const go = document.getElementById('btnReviewGo');
+    const later = document.getElementById('btnReviewLater');
+    if (go) go.onclick = () => {
+      hideReviewPrompt();
+      try {
+        const req = window.NUBA_TOSS && window.NUBA_TOSS.requestReview;
+        if (typeof req === 'function') req();
+      } catch (e) { /* 리뷰 요청 실패가 앱 사용을 막지 않는다 */ }
+    };
+    if (later) later.onclick = hideReviewPrompt;
   }
 
   /* ---------- map ---------- */
@@ -1137,6 +1447,9 @@
 
   /* GPS: 좌표를 잡고 TMAP 역지오코딩으로 '내 위치 (도로명)' 로 표시합니다.
      입력값은 스크립트로만 바꿔서(.value 대입) 자동완성 검색이 열리지 않게 합니다. */
+  const GEO_KEY = 'nuba_geo_ok_v1';
+  let originTouched = false;
+
   function setGpsBtn(busy) {
     const btn = document.getElementById('btnGps');
     if (!btn) return;
@@ -1156,24 +1469,96 @@
   }
 
   function useCurrentGps() {
-    if (!navigator.geolocation) { alert('이 기기는 GPS를 지원하지 않습니다.'); return; }
+    const onPos = async (lat, lng) => {
+      const label = await reverseLabel(lat, lng);
+      state.origin = { lat, lng, name: label };
+      document.getElementById('inputOrigin').value = label;
+      try { localStorage.setItem(GEO_KEY, '1'); } catch (e) { /* 다음 진입 자동 위치 힌트용 */ }
+      hidePoiDropdown();
+      setGpsBtn(false);
+      executeRouteSearch();
+    };
+    const fail = () => {
+      setGpsBtn(false);
+      alert('GPS 위치 권한을 확인해 주세요. 출발지는 그대로 둡니다.');
+    };
+    /* 토스 웹뷰에서 navigator.geolocation 이 막힌 경우 SDK 위치로 한 번 더 시도 */
+    const viaBridge = () => {
+      const fn = window.NUBA_TOSS && window.NUBA_TOSS.getLocation;
+      if (typeof fn !== 'function') { fail(); return; }
+      Promise.resolve(fn())
+        .then(p => { if (p) onPos(p.lat, p.lng); else fail(); })
+        .catch(fail);
+    };
     setGpsBtn(true);
+    if (!navigator.geolocation) { viaBridge(); return; }
     navigator.geolocation.getCurrentPosition(
-      async pos => {
-        const lat = pos.coords.latitude, lng = pos.coords.longitude;
-        const label = await reverseLabel(lat, lng);
-        state.origin = { lat, lng, name: label };
-        document.getElementById('inputOrigin').value = label;
-        hidePoiDropdown();
-        setGpsBtn(false);
-        executeRouteSearch();
-      },
-      () => {
-        setGpsBtn(false);
-        alert('GPS 위치 권한을 확인해 주세요. 출발지는 그대로 둡니다.');
-      },
+      pos => onPos(pos.coords.latitude, pos.coords.longitude),
+      viaBridge,
       { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
     );
+  }
+
+  /* 첫 진입 자동 출발 — 권한이 이미 허용된 경우에만 묻지 않고 위치를 쓴다(권한 창을 띄우지 않는다) */
+  function geoAlreadyGranted() {
+    try { if (localStorage.getItem(GEO_KEY) === '1') return Promise.resolve(true); } catch (e) { /* 아래 권한 상태로 판단 */ }
+    try {
+      if (navigator.permissions && navigator.permissions.query) {
+        return navigator.permissions.query({ name: 'geolocation' })
+          .then(p => p.state === 'granted')
+          .catch(() => false);
+      }
+    } catch (e) { /* 권한 상태를 물을 수 없으면 묻지 않고 넘어간다 */ }
+    return Promise.resolve(false);
+  }
+
+  function currentPosition() {
+    return new Promise(resolve => {
+      /* 토스 웹뷰에서 navigator.geolocation 이 막혔을 때 — 전에 권한을 허용한 적이 있을 때만 SDK 로 조용히 시도 */
+      const viaBridge = () => {
+        let granted = false;
+        try { granted = localStorage.getItem(GEO_KEY) === '1'; } catch (e) { /* 권한 기록 없음 */ }
+        const fn = granted && window.NUBA_TOSS && window.NUBA_TOSS.getLocation;
+        if (typeof fn !== 'function') { resolve(null); return; }
+        Promise.resolve(fn()).then(p => resolve(p && isFinite(p.lat) ? p : null)).catch(() => resolve(null));
+      };
+      if (!navigator.geolocation) { viaBridge(); return; }
+      navigator.geolocation.getCurrentPosition(
+        p => resolve({ lat: p.coords.latitude, lng: p.coords.longitude }),
+        viaBridge,
+        { enableHighAccuracy: false, timeout: 6000, maximumAge: 300000 }
+      );
+    });
+  }
+
+  /* 집·회사 둘 다 있으면 출퇴근 비교 → 아니면 (권한이 허용돼 있으면) 내 위치 출발 → 기본 경로 */
+  async function initialRoute() {
+    if (hc.home && hc.company) {
+      state.origin = { lat: hc.home.lat, lng: hc.home.lng, name: hc.home.name };
+      state.dest = { lat: hc.company.lat, lng: hc.company.lng, name: hc.company.name };
+      document.getElementById('inputOrigin').value = hc.home.name;
+      document.getElementById('inputDest').value = hc.company.name;
+      executeRouteSearch(null, { auto: true });
+      return;
+    }
+    if (await geoAlreadyGranted()) {
+      const pos = await currentPosition();
+      if (pos && !originTouched) {
+        const label = await reverseLabel(pos.lat, pos.lng);
+        if (!originTouched) {
+          state.origin = { lat: pos.lat, lng: pos.lng, name: label };
+          document.getElementById('inputOrigin').value = label;
+          const target = hc.company || hc.home;
+          if (target) {
+            state.dest = { lat: target.lat, lng: target.lng, name: target.name };
+            document.getElementById('inputDest').value = target.name;
+          }
+          executeRouteSearch(null, { auto: true });
+          return;
+        }
+      }
+    }
+    executeRouteSearch('gangnam', { auto: true });
   }
 
   /* ---------- live route calls ---------- */
@@ -1452,6 +1837,7 @@
       const total = ((performance.now() - t0) / 1000).toFixed(1);
 
       state.results = { tmap, kakao, naver };
+      state.savingsCounted = false;
       const okCount = [tmap, kakao, naver].filter(r => r.ok).length;
 
       renderPresetChips(presetKey || null);
@@ -1505,13 +1891,23 @@
     clearOldCounts();
     syncFreeUi();
   }
+  renderSavingsLine();
+  bindReviewButtons();
+  /* 사용자가 출발지를 직접 고치면 늦게 도착한 내 위치로 덮어쓰지 않는다 */
+  const originInputEl = document.getElementById('inputOrigin');
+  if (originInputEl) {
+    originInputEl.addEventListener('focus', () => { originTouched = true; });
+    originInputEl.addEventListener('input', () => { originTouched = true; });
+  }
+  const primaryCtaEl = document.getElementById('btnPrimary');
+  if (primaryCtaEl) primaryCtaEl.addEventListener('click', onDeparture, { capture: true });
   // 오늘 웹 무료 비교를 이미 다 쓴 방문자는 첫 화면부터 API 를 부르지 않고 토스 앱으로 안내
   if (!IS_TOSS_MINI && freeLeft() <= 0) {
     const kpiRow = document.querySelector('.kpi-metric-row');
     if (kpiRow) kpiRow.classList.add('hidden');   /* 결과가 없는데 '– 분 소요'만 띄우지 않게 */
     renderLimitCard();
   } else {
-    executeRouteSearch('gangnam', { auto: true });
+    initialRoute();
   }
   </script>
 </body>
