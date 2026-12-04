@@ -450,6 +450,11 @@ details.guide code{background:#f2f5f3; border-radius:5px; padding:1px 5px; font-
         <div id="nbTags" class="chip-row" style="margin-top:9px"></div>
       </div>
 
+      <div class="card" id="nbRefCard" style="display:none"><div class="card-b">
+        <div class="item-h"><span class="nm" id="nbRefName"></span><span id="nbRefBadge"></span></div>
+        <div id="nbRefTips" style="margin-top:4px"></div>
+      </div></div>
+
       <details class="guide">
         <summary>네이버 검색광고 API 연동 — 월 검색량·경쟁도 자동 조회</summary>
         <div class="gb">
@@ -967,12 +972,33 @@ function suggestTags(){
   const tags = [...new Set([...base, ...extra])].filter(t => !NB.banned.some(b => t.includes(b))).slice(0, 10);
   $('#nbTags').innerHTML = tags.map(t => `<button class="chip mini" data-tag="${esc(t)}">${esc(t)}</button>`).join('');
 }
+function nbRef(){
+  const raw = $('#nbItem').value.trim();
+  const base = raw.replace(/\s*\([^)]*\)\s*/g, '');
+  const it = season.items.find(i => {
+    const b = i.name.replace(/\s*\([^)]*\)\s*/g, '');
+    return b === base || i.name === raw || (base && (b.includes(base) || base.includes(b)));
+  });
+  const card = $('#nbRefCard');
+  if (!it){ card.style.display = 'none'; return; }
+  const inSeason = it.months.includes(CURM);
+  const next = monthDiffToNextStart(it, TODAY);
+  const dLeft = next ? daysBetween(TODAY, next) : null;
+  const state = inSeason
+    ? (it.peak.includes(CURM) ? '<span class="badge peak">이번 달 최성수기</span>' : '<span class="badge peak">이번 달 제철</span>')
+    : (dLeft != null && dLeft <= 45 ? `<span class="badge warn">D-${dLeft} 시작</span>` : '<span class="badge">비수기</span>');
+  $('#nbRefName').textContent = it.name;
+  $('#nbRefBadge').innerHTML = state + (it.idx && it.idx[CURM] ? `<span class="badge" style="margin-left:5px">이번 달 지수 ${it.idx[CURM]}</span>` : '');
+  $('#nbRefTips').innerHTML = (it.tips && it.tips[0] ? `<div class="tip" style="margin-top:6px">${esc(it.tips[0])}</div>` : '')
+    + `<div class="sub" style="margin-top:7px">제철은 <b>제철 달력</b> 탭에서 전체 품목·팁을 볼 수 있습니다.</div>`;
+  card.style.display = '';
+}
 function initName(){
   renderNameChips();
   $('#nbItemChips').addEventListener('click', e => {
     const b = e.target.closest('[data-item]'); if (!b) return;
     $('#nbItem').value = b.dataset.item;
-    buildName();
+    buildName(); nbRef();
   });
   $('#nbGroups').addEventListener('click', e => {
     const b = e.target.closest('[data-grp]'); if (!b) return;
@@ -987,7 +1013,7 @@ function initName(){
     }
     buildName();
   });
-  $('#nbItem').addEventListener('input', buildName);
+  $('#nbItem').addEventListener('input', () => { buildName(); nbRef(); });
   ['#nbOut1', '#nbOut2'].forEach(s => $(s).addEventListener('input', checkName));
   $('#nbReset').addEventListener('click', () => {
     nbState.origin = nbState.grade = nbState.size = ''; nbState.grown = []; nbState.use = [];
@@ -1006,6 +1032,7 @@ function initName(){
     }
   });
   buildName();
+  nbRef();
 }
 
 /* ============================================================
