@@ -1,0 +1,64 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>퇴직금 계산기 | 다시출근 급여계산기</title><meta name="description" content="입사일과 최근 3개월 급여로 법정 퇴직금을 추정합니다.">
+<link rel="canonical" href="https://dasijak.co.kr/calc/tools/severance.html">
+<meta property="og:title" content="퇴직금 계산기 | 일한만큼"><meta property="og:description" content="입사일과 최근 3개월 급여로 법정 퇴직금을 추정합니다.">
+<meta property="og:type" content="website"><meta property="og:image" content="https://dasijak.co.kr/calc/assets/hero.webp">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"퇴직금 계산기","applicationCategory":"FinanceApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}</script>
+</head><body>
+<header class="site"><div class="wrap nav"><a class="logo" href="../../index.html">다시출근 <span>급여계산기</span></a>
+<nav><a href="../tools/weekly-holiday.html">주휴수당</a><a href="../tools/annual-leave.html">연차</a><a href="../tools/severance.html">퇴직금</a><a href="../tools/unemployment.html">실업급여</a><a href="../tools/take-home.html">연봉 실수령액</a></nav></div></header>
+<main class="wrap page"><p class="crumb"><a href="../index.html">일한만큼</a> › 퇴직금 계산기</p>
+<span class="eyebrow">퇴사 준비</span><h1>퇴직금 계산기</h1><p class="lead">입사일과 최근 3개월 급여만 넣으면 예상 퇴직금이 나옵니다.</p>
+
+<div class="calc-layout"><div class="panel">
+<div class="grid2">
+<div class="field"><label>입사일</label><div class="input-row"><input id="join" type="date"></div></div>
+<div class="field"><label>마지막 근무일</label><div class="input-row"><input id="leave" type="date"></div></div>
+<div class="field"><label>퇴직 전 3개월 임금 총액</label><div class="input-row"><input id="pay3" type="number" value="900" min="0"><span class="unit">만원</span></div><span class="hint">기본급 + 정기 수당, 세전</span></div>
+<div class="field"><label>최근 1년 상여금</label><div class="input-row"><input id="bonus" type="number" value="0" min="0"><span class="unit">만원</span></div></div>
+<div class="field"><label>최근 1년 연차수당</label><div class="input-row"><input id="leavePay" type="number" value="0" min="0"><span class="unit">만원</span></div><span class="hint">이미 받은 연차수당만</span></div>
+</div>
+</div>
+<div class="result"><div class="label">예상 퇴직금 (세전)</div><div class="big" id="total">-</div>
+<div class="rows" id="rows"></div>
+<button class="btn" id="copyBtn">결과 복사하기</button>
+<p class="note">퇴직소득세는 빼지 않은 금액입니다. 퇴직금은 퇴직 후 14일 이내 지급이 원칙입니다.</p></div></div>
+
+<div class="ad-slot">광고 자리 — 애드센스 승인 후 이 위치에 광고 코드를 넣습니다 (조작 버튼과 떨어뜨려 배치)</div>
+<article class="prose">
+<h2>퇴직금은 어떻게 계산하나요?</h2>
+<p><b>퇴직금 = 1일 평균임금 × 30일 × (재직일수 ÷ 365)</b>입니다. 1일 평균임금은 퇴직 전 3개월 임금 총액에 상여금과 연차수당의 3/12을 더해 3개월 총일수로 나눈 값입니다.</p>
+<p>1년 이상 계속 근무하고 1주 소정근로시간이 15시간 이상이면 퇴직금 지급 대상입니다. 평균임금이 통상임금보다 적으면 통상임금을 평균임금으로 봅니다.</p>
+<h3>자주 묻는 질문</h3>
+<details><summary>퇴직연금(DC형)이면 계산이 다른가요?</summary><p>DC형은 회사가 매년 연간 임금총액의 1/12 이상을 적립하므로, 이 계산기의 법정 퇴직금과 실제 적립금이 다를 수 있습니다.</p></details>
+<details><summary>퇴직금을 늦게 주면요?</summary><p>퇴직 후 14일 이내 지급이 원칙이고, 늦어지면 지연이자가 붙을 수 있습니다. 합의로 기한을 연장할 수는 있습니다.</p></details>
+<p class="hint">근거: 근로자퇴직급여 보장법 제8조, 근로기준법 제2조. 확인일 2026년 12월 13일</p>
+</article>
+<div class="ad-slot">광고 자리 — 애드센스 승인 후 이 위치에 광고 코드를 넣습니다 (조작 버튼과 떨어뜨려 배치)</div><h2>이어서 계산해 보세요</h2><div class="related"><a href="../tools/weekly-holiday.html">주휴수당 계산기<span>시급과 주 근로시간으로 주휴수당과 월 환산 급여를 계산합니다.</span></a><a href="../tools/annual-leave.html">연차 계산기<span>입사일로 연차 발생 일수와 미사용 연차수당을 계산합니다.</span></a><a href="../tools/unemployment.html">실업급여 계산기<span>나이·고용보험 기간·월급으로 하루 지급액과 총액을 계산합니다.</span></a></div></main><footer><div class="wrap"><div class="links"><a href="../about.html">소개·계산 원칙</a><a href="../../privacy.html">개인정보처리방침</a><a href="../index.html">모든 계산기</a></div>
+<p>다시출근 급여계산기는 가입 없이 바로 쓰는 급여·노무 계산 도구입니다. 입력값은 서버로 보내지 않고 이 브라우저 안에서만 계산합니다.</p>
+<p>계산 결과는 2026년 12월 13일 기준 법령·요율을 적용한 참고용 추정치이며 법률 자문이 아닙니다. 실제 지급액은 회사 산정 방식과 고용센터 심사에 따라 달라질 수 있으니 고용노동부(1350)나 노무사에게 확인하세요.</p>
+<p>© 2026 다시출근</p></div></footer>
+<script src="../assets/app.js"></script><script>
+const now=new Date();$('leave').value=now.toISOString().slice(0,10);
+const j=new Date(now.getFullYear()-3,now.getMonth(),now.getDate());$('join').value=j.toISOString().slice(0,10);
+function calc(){
+  const join=new Date($('join').value+'T00:00:00'), leave=new Date($('leave').value+'T00:00:00');
+  if(isNaN(join)||isNaN(leave)||leave<=join){$('total').textContent='날짜를 확인해 주세요';return}
+  const days=Math.round((leave-join)/86400000)+1;
+  const threeStart=new Date(leave);threeStart.setMonth(threeStart.getMonth()-3);
+  const threeDays=Math.round((leave-threeStart)/86400000);
+  const wageTotal=num('pay3')*10000+num('bonus')*10000*3/12+num('leavePay')*10000*3/12;
+  const avg=wageTotal/threeDays;
+  const severance=avg*30*days/365;
+  $('total').textContent=won(severance);
+  $('rows').innerHTML=
+   `<div class="row"><span>재직일수</span><b>${days.toLocaleString()}일 (약 ${(days/365).toFixed(1)}년)</b></div>`+
+   `<div class="row"><span>1일 평균임금</span><b>${won(avg)}</b></div>`+
+   `<div class="row"><span>지급 대상</span><b>${days>=365?'1년 이상 근무':'1년 미만이라 원칙적으로 대상 아님'}</b></div>`;
+  $('copyBtn').onclick=e=>copyText(`예상 퇴직금 ${won(severance)} (재직 ${days}일, 1일 평균임금 ${won(avg)})`,e.target);
+}
+bind(['join','leave','pay3','bonus','leavePay'],calc);
+</script></body></html>

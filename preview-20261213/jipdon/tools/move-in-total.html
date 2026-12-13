@@ -1,0 +1,74 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>입주 총비용 계산기 | 집돈계산기</title><meta name="description" content="취득세·중개보수·이사·청소를 더해 입주까지 필요한 현금을 계산합니다.">
+<link rel="canonical" href="https://jipdon.example/tools/move-in-total.html">
+<meta property="og:title" content="입주 총비용 계산기 | 집돈계산기"><meta property="og:description" content="취득세·중개보수·이사·청소를 더해 입주까지 필요한 현금을 계산합니다.">
+<meta property="og:type" content="website"><meta property="og:image" content="https://jipdon.example/assets/hero.webp">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"입주 총비용 계산기","applicationCategory":"FinanceApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}</script>
+</head><body>
+<header class="site"><div class="wrap nav"><a class="logo" href="../index.html">집돈<span>계산기</span></a>
+<nav><a href="../tools/move-in-total.html">입주 총비용</a><a href="../tools/acquisition-tax.html">취득세</a><a href="../tools/brokerage-fee.html">복비</a><a href="../tools/rent-conversion.html">전월세 전환</a><a href="../tools/repair-reserve.html">장충금 환급</a><a href="../tools/defect-period.html">하자보수 기간</a></nav></div></header>
+<main class="wrap page"><p class="crumb"><a href="../index.html">집돈계산기</a> › 입주 총비용 계산기</p>
+<span class="eyebrow">집 살 때 · 이사할 때</span><h1>입주 총비용 계산기</h1><p class="lead">집값 말고 드는 돈을 한 번에 더해 봅니다. 숫자만 바꾸면 바로 다시 계산됩니다.</p>
+
+<div class="calc-layout"><div class="panel">
+<div class="field"><label>거래 종류</label><div class="seg" id="dealSeg">
+<button data-v="sale" class="on">매매</button><button data-v="jeonse">전세</button><button data-v="monthly">월세</button></div></div>
+<div class="grid2">
+<div class="field"><label id="priceLabel">매매가</label><div class="input-row"><input id="price" type="number" value="50000" min="0"><span class="unit">만원</span></div><span class="hint">5억 원이면 50000</span></div>
+<div class="field" id="monthlyField" style="display:none"><label>월세</label><div class="input-row"><input id="monthly" type="number" value="50" min="0"><span class="unit">만원</span></div></div>
+<div class="field"><label>전용면적</label><div class="input-row"><input id="area" type="number" value="84" min="0"><span class="unit">㎡</span></div><span class="hint">85㎡ 초과면 농어촌특별세가 붙습니다</span></div>
+<div class="field"><label>이사비 견적</label><div class="input-row"><input id="moving" type="number" value="120" min="0"><span class="unit">만원</span></div></div>
+<div class="field"><label>입주청소·기타 비용</label><div class="input-row"><input id="etc" type="number" value="40" min="0"><span class="unit">만원</span></div><span class="hint">청소, 사다리차, 가전 설치 등</span></div>
+<div class="field"><label>중개보수 부가세</label><div class="input-row"><select id="vat"><option value="1.1">부가세 포함(×1.1)</option><option value="1">부가세 별도</option></select></div></div>
+</div>
+<p class="hint">취득세는 1주택 기본세율, 중개보수는 법정 상한으로 계산합니다. 다주택 중과·생애최초 감면은 취득세 계산기에서 따로 확인하세요.</p>
+</div>
+<div class="result"><div class="label">입주까지 필요한 돈 (집값·보증금 제외)</div><div class="big" id="total">-</div>
+<div class="rows" id="rows"></div>
+<button class="btn" id="copyBtn">결과 복사하기</button>
+<p class="note">등기 비용(법무사 보수·국민주택채권), 대출 비용, 관리비 정산은 넣지 않았습니다.</p></div></div>
+
+<div class="ad-slot">광고 자리 — 애드센스 승인 후 이 위치에 광고 코드를 넣습니다 (조작 버튼과 떨어뜨려 배치)</div>
+<article class="prose">
+<h2>입주 총비용은 어떻게 계산하나요?</h2>
+<p>집을 살 때는 매매가 외에도 취득세, 중개보수(복비), 이사비, 입주청소비가 한꺼번에 나갑니다. 전세·월세로 들어갈 때는 취득세가 없는 대신 중개보수와 이사 비용이 중심입니다. 이 계산기는 거래 종류에 따라 해당 항목만 골라 더합니다.</p>
+<h3>계산식</h3>
+<ul>
+<li><b>취득세 등</b>: 매매일 때만 계산합니다. 6억 원 이하 1%, 6억~9억 원은 가액에 따라 1~3%, 9억 원 초과 3%에 지방교육세와 농어촌특별세(전용 85㎡ 초과)를 더합니다.</li>
+<li><b>중개보수</b>: 공인중개사법 시행규칙 별표 1의 상한요율로 계산합니다. 실제 보수는 상한 안에서 협의해 정합니다.</li>
+<li><b>이사비·기타</b>: 받은 견적을 그대로 넣으세요. 견적이 없으면 포장이사 기준 24평 80만~110만 원, 입주청소 평당 1만2천~1만5천 원 선을 참고해 잡으면 됩니다.</li>
+</ul>
+<h3>예시</h3>
+<p>5억 원 아파트(전용 84㎡)를 사서 이사비 120만 원, 청소 등 40만 원이 든다면 취득세 등 550만 원, 중개보수 상한 200만 원(부가세 포함 220만 원)을 더해 약 930만 원이 추가로 필요합니다.</p>
+<h3>자주 묻는 질문</h3>
+<details><summary>잔금일에 현금이 얼마나 더 필요한가요?</summary><p>취득세는 취득일부터 60일 이내 신고·납부하지만 등기를 하려면 납부 영수증이 필요해 보통 잔금일에 함께 냅니다. 중개보수도 계약·잔금 시점에 나눠 내는 경우가 많으니, 이 계산기 합계만큼은 잔금일 전에 준비해 두는 것이 안전합니다.</p></details>
+<details><summary>생애최초 주택이면 취득세가 줄어드나요?</summary><p>요건을 갖추면 취득세 감면을 받을 수 있습니다. 감면 여부와 한도는 가격·면적·실거주 요건에 따라 달라지므로 위택스나 관할 시·군·구청에서 확인하세요.</p></details>
+<p class="hint">근거: 지방세법 제11조, 공인중개사법 시행규칙 제20조·별표 1. 확인일 2026년 12월 13일</p>
+</article>
+<div class="ad-slot">광고 자리 — 애드센스 승인 후 이 위치에 광고 코드를 넣습니다 (조작 버튼과 떨어뜨려 배치)</div><h2>이어서 계산해 보세요</h2><div class="related"><a href="../tools/acquisition-tax.html">취득세 계산기<span>매매가와 면적을 넣으면 취득세·지방교육세·농어촌특별세를 나눠 보여줍니다.</span></a><a href="../tools/brokerage-fee.html">중개보수(복비) 계산기<span>매매·전세·월세 거래금액으로 중개보수 상한과 한도액을 계산합니다.</span></a><a href="../tools/rent-conversion.html">전월세 전환율 계산기<span>보증금을 월세로 돌릴 때 법정 상한 안에서 월세가 얼마인지 계산합니다.</span></a></div></main><footer><div class="wrap"><div class="links"><a href="../about.html">소개·계산 원칙</a><a href="../privacy.html">개인정보처리방침</a><a href="../index.html">모든 계산기</a></div>
+<p>집돈계산기는 가입 없이 바로 쓰는 집 관련 돈 계산 도구입니다. 입력값은 서버로 보내지 않고 이 브라우저 안에서만 계산합니다.</p>
+<p>계산 결과는 2026년 12월 13일 기준 법령·요율을 적용한 참고용 추정치입니다. 실제 세액·보수·기간은 관할 기관, 계약 조건, 단지 규약에 따라 달라질 수 있으니 최종 결정 전 공식 기관에서 확인하세요.</p>
+<p>© 2026 집돈계산기</p></div></footer>
+<script src="../assets/app.js"></script><script>
+let deal='sale';
+segInit('dealSeg',v=>{deal=v;$('priceLabel').textContent=v==='sale'?'매매가':'보증금';$('monthlyField').style.display=v==='monthly'?'':'none';calc()});
+function calc(){
+  const price=num('price')*10000, monthly=num('monthly')*10000, area=num('area');
+  const moving=num('moving')*10000, etc=num('etc')*10000, vat=parseFloat($('vat').value);
+  const tax=deal==='sale'?acquisitionTax(price,area,'standard').total:0;
+  let fee;
+  if(deal==='sale')fee=brokerage('sale',price).fee;
+  else if(deal==='jeonse')fee=brokerage('rent',price).fee;
+  else fee=brokerage('rent',monthlyDealAmount(price,monthly).amount).fee;
+  fee*=vat;
+  const items=[['취득세 등',tax],['중개보수 상한',fee],['이사비',moving],['청소·기타',etc]].filter(x=>x[1]>0);
+  const total=items.reduce((s,x)=>s+x[1],0);
+  $('total').textContent=won(total);
+  $('rows').innerHTML=items.map(([n,v])=>`<div class="row"><span>${n}</span><b>${won(v)}</b></div><div class="bar"><i style="width:${total?Math.max(3,v/total*100):0}%"></i></div>`).join('');
+  $('copyBtn').onclick=e=>copyText(`입주 총비용 ${won(total)}\n`+items.map(([n,v])=>`- ${n}: ${won(v)}`).join('\n'),e.target);
+}
+bind(['price','monthly','area','moving','etc','vat'],calc);
+</script></body></html>

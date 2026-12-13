@@ -1,0 +1,61 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>전월세 전환율 계산기 | 집돈계산기</title><meta name="description" content="보증금을 월세로 돌릴 때 법정 전환율 상한 안에서 월세를 계산합니다.">
+<link rel="canonical" href="https://jipdon.example/tools/rent-conversion.html">
+<meta property="og:title" content="전월세 전환율 계산기 | 집돈계산기"><meta property="og:description" content="보증금을 월세로 돌릴 때 법정 전환율 상한 안에서 월세를 계산합니다.">
+<meta property="og:type" content="website"><meta property="og:image" content="https://jipdon.example/assets/hero.webp">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"전월세 전환율 계산기","applicationCategory":"FinanceApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}</script>
+</head><body>
+<header class="site"><div class="wrap nav"><a class="logo" href="../index.html">집돈<span>계산기</span></a>
+<nav><a href="../tools/move-in-total.html">입주 총비용</a><a href="../tools/acquisition-tax.html">취득세</a><a href="../tools/brokerage-fee.html">복비</a><a href="../tools/rent-conversion.html">전월세 전환</a><a href="../tools/repair-reserve.html">장충금 환급</a><a href="../tools/defect-period.html">하자보수 기간</a></nav></div></header>
+<main class="wrap page"><p class="crumb"><a href="../index.html">집돈계산기</a> › 전월세 전환율 계산기</p>
+<span class="eyebrow">보증금 ↔ 월세</span><h1>전월세 전환율 계산기</h1><p class="lead">집주인이 보증금 일부를 월세로 돌리자고 할 때, 제시한 월세가 법정 상한 안인지 확인하세요.</p>
+
+<div class="calc-layout"><div class="panel">
+<div class="grid2">
+<div class="field"><label>지금 보증금</label><div class="input-row"><input id="deposit" type="number" value="30000" min="0"><span class="unit">만원</span></div></div>
+<div class="field"><label>바꿀 보증금</label><div class="input-row"><input id="newDeposit" type="number" value="10000" min="0"><span class="unit">만원</span></div></div>
+<div class="field"><label>한국은행 기준금리</label><div class="input-row"><input id="baseRate" type="number" value="3.25" step="0.25" min="0"><span class="unit">%</span></div><span class="hint">2026년 11월 26일부터 연 3.25%. 바뀌면 고쳐 넣으세요</span></div>
+<div class="field"><label>집주인이 제시한 월세 (선택)</label><div class="input-row"><input id="offered" type="number" value="" min="0" placeholder="예: 90"><span class="unit">만원</span></div></div>
+</div>
+</div>
+<div class="result"><div class="label">법정 상한 안 월세</div><div class="big" id="total">-</div>
+<div class="rows" id="rows"></div>
+<button class="btn" id="copyBtn">결과 복사하기</button>
+<p class="note">이미 맺은 임대차의 보증금을 월세로 돌릴 때 적용되는 상한입니다. 새 계약의 월세에는 이 상한이 걸리지 않습니다.</p></div></div>
+
+<div class="ad-slot">광고 자리 — 애드센스 승인 후 이 위치에 광고 코드를 넣습니다 (조작 버튼과 떨어뜨려 배치)</div>
+<article class="prose">
+<h2>전월세 전환율 상한은 어떻게 정해지나요?</h2>
+<p>보증금의 전부나 일부를 월세로 바꿀 때는 <b>연 10%</b>와 <b>한국은행 기준금리 + 연 2%</b> 중 낮은 비율을 넘을 수 없습니다. 기준금리가 연 3.25%인 지금은 5.25%가 상한입니다.</p>
+<p>계산식은 간단합니다. <b>월세 상한 = 월세로 바꾸는 보증금 × 전환율 ÷ 12</b>. 보증금 2억 원을 월세로 돌리면 2억 원 × 5.25% ÷ 12 = 월 875,000원이 상한입니다.</p>
+<h3>자주 묻는 질문</h3>
+<details><summary>상한보다 많이 냈다면 돌려받을 수 있나요?</summary><p>주택임대차보호법 제10조의2에 따라 상한을 넘어 낸 금액은 반환을 청구할 수 있습니다. 다툼이 생기면 주택임대차분쟁조정위원회에 조정을 신청할 수 있습니다.</p></details>
+<details><summary>갱신할 때 월세를 올리는 것도 같은 상한인가요?</summary><p>계약갱신요구권을 쓴 갱신에서는 차임 증액 상한 5%가 따로 적용됩니다. 보증금을 월세로 전환하는 경우와 구분해서 봐야 합니다.</p></details>
+<p class="hint">근거: 주택임대차보호법 제7조의2·제10조의2, 같은 법 시행령 제9조. 확인일 2026년 12월 13일</p>
+</article>
+<div class="ad-slot">광고 자리 — 애드센스 승인 후 이 위치에 광고 코드를 넣습니다 (조작 버튼과 떨어뜨려 배치)</div><h2>이어서 계산해 보세요</h2><div class="related"><a href="../tools/move-in-total.html">입주 총비용 계산기<span>취득세·중개보수·이사·청소를 한 번에 더해 입주까지 필요한 현금을 봅니다.</span></a><a href="../tools/acquisition-tax.html">취득세 계산기<span>매매가와 면적을 넣으면 취득세·지방교육세·농어촌특별세를 나눠 보여줍니다.</span></a><a href="../tools/brokerage-fee.html">중개보수(복비) 계산기<span>매매·전세·월세 거래금액으로 중개보수 상한과 한도액을 계산합니다.</span></a></div></main><footer><div class="wrap"><div class="links"><a href="../about.html">소개·계산 원칙</a><a href="../privacy.html">개인정보처리방침</a><a href="../index.html">모든 계산기</a></div>
+<p>집돈계산기는 가입 없이 바로 쓰는 집 관련 돈 계산 도구입니다. 입력값은 서버로 보내지 않고 이 브라우저 안에서만 계산합니다.</p>
+<p>계산 결과는 2026년 12월 13일 기준 법령·요율을 적용한 참고용 추정치입니다. 실제 세액·보수·기간은 관할 기관, 계약 조건, 단지 규약에 따라 달라질 수 있으니 최종 결정 전 공식 기관에서 확인하세요.</p>
+<p>© 2026 집돈계산기</p></div></footer>
+<script src="../assets/app.js"></script><script>
+function calc(){
+  const dep=num('deposit')*10000, nd=num('newDeposit')*10000, base=num('baseRate');
+  const diff=Math.max(0,dep-nd);
+  const cap=Math.min(10,base+2);
+  const monthly=diff*cap/100/12;
+  $('total').textContent='월 '+won(monthly);
+  let rows=`<div class="row"><span>월세로 바꾸는 보증금</span><b>${won(diff)}</b></div>`+
+   `<div class="row"><span>전환율 상한</span><b>연 ${cap.toFixed(2)}%</b></div>`;
+  const offered=num('offered')*10000;
+  if(offered>0){
+    rows+=`<div class="row"><span>제시받은 월세</span><b>${won(offered)}</b></div>`+
+    `<div class="row"><span>판정</span><b>${offered<=monthly?'상한 안입니다':'상한보다 '+won(offered-monthly)+' 많습니다'}</b></div>`;
+  }
+  $('rows').innerHTML=rows;
+  $('copyBtn').onclick=e=>copyText(`전월세 전환: 보증금 ${won(diff)}을 월세로 돌리면 상한 연 ${cap.toFixed(2)}% 기준 월 ${won(monthly)}까지입니다.`,e.target);
+}
+bind(['deposit','newDeposit','baseRate','offered'],calc);
+</script></body></html>

@@ -1,0 +1,75 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>중개보수(복비) 계산기 | 집돈계산기</title><meta name="description" content="매매·전세·월세 거래금액으로 부동산 중개보수 법정 상한을 계산합니다.">
+<link rel="canonical" href="https://jipdon.example/tools/brokerage-fee.html">
+<meta property="og:title" content="중개보수(복비) 계산기 | 집돈계산기"><meta property="og:description" content="매매·전세·월세 거래금액으로 부동산 중개보수 법정 상한을 계산합니다.">
+<meta property="og:type" content="website"><meta property="og:image" content="https://jipdon.example/assets/hero.webp">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"중개보수(복비) 계산기","applicationCategory":"FinanceApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}</script>
+</head><body>
+<header class="site"><div class="wrap nav"><a class="logo" href="../index.html">집돈<span>계산기</span></a>
+<nav><a href="../tools/move-in-total.html">입주 총비용</a><a href="../tools/acquisition-tax.html">취득세</a><a href="../tools/brokerage-fee.html">복비</a><a href="../tools/rent-conversion.html">전월세 전환</a><a href="../tools/repair-reserve.html">장충금 환급</a><a href="../tools/defect-period.html">하자보수 기간</a></nav></div></header>
+<main class="wrap page"><p class="crumb"><a href="../index.html">집돈계산기</a> › 중개보수(복비) 계산기</p>
+<span class="eyebrow">법정 상한 확인</span><h1>중개보수(복비) 계산기</h1><p class="lead">계약 전에 복비가 최대 얼마까지인지 먼저 확인하세요.</p>
+
+<div class="calc-layout"><div class="panel">
+<div class="field"><label>거래 종류</label><div class="seg" id="dealSeg">
+<button data-v="sale" class="on">매매</button><button data-v="jeonse">전세</button><button data-v="monthly">월세</button></div></div>
+<div class="grid2">
+<div class="field"><label id="priceLabel">매매가</label><div class="input-row"><input id="price" type="number" value="50000" min="0"><span class="unit">만원</span></div></div>
+<div class="field" id="monthlyField" style="display:none"><label>월세</label><div class="input-row"><input id="monthly" type="number" value="50" min="0"><span class="unit">만원</span></div></div>
+<div class="field"><label>부가세</label><div class="input-row"><select id="vat"><option value="1">상한만 보기</option><option value="1.1">부가세 포함(×1.1)</option></select></div><span class="hint">중개사무소가 일반과세자면 부가세가 붙을 수 있습니다</span></div>
+</div>
+<p class="hint">주택 기준입니다. 주거용 오피스텔(매매 0.5%·임대차 0.4%)과 상가·토지(0.9% 이내 협의)는 다릅니다.</p>
+</div>
+<div class="result"><div class="label">중개보수 법정 상한 (한쪽 기준)</div><div class="big" id="total">-</div>
+<div class="rows" id="rows"></div>
+<button class="btn" id="copyBtn">결과 복사하기</button>
+<p class="note">상한은 최대치입니다. 실제 보수는 상한 안에서 중개사와 협의해 정합니다.</p></div></div>
+
+<div class="ad-slot">광고 자리 — 애드센스 승인 후 이 위치에 광고 코드를 넣습니다 (조작 버튼과 떨어뜨려 배치)</div>
+<article class="prose">
+<h2>중개보수(복비) 상한은 어떻게 정해지나요?</h2>
+<p>주택 중개보수는 거래금액 구간마다 상한요율이 정해져 있고, 낮은 구간에는 한도액도 있습니다. 매매는 0.4~0.7%, 임대차는 0.3~0.6%가 상한입니다.</p>
+<table><tr><th>거래</th><th>거래금액</th><th>상한요율</th><th>한도액</th></tr>
+<tr><td>매매</td><td>5천만 원 미만</td><td>0.6%</td><td>25만 원</td></tr>
+<tr><td>매매</td><td>5천만 원~2억 원 미만</td><td>0.5%</td><td>80만 원</td></tr>
+<tr><td>매매</td><td>2억~9억 원 미만</td><td>0.4%</td><td>없음</td></tr>
+<tr><td>매매</td><td>9억~12억 원 미만</td><td>0.5%</td><td>없음</td></tr>
+<tr><td>매매</td><td>12억~15억 원 미만</td><td>0.6%</td><td>없음</td></tr>
+<tr><td>매매</td><td>15억 원 이상</td><td>0.7%</td><td>없음</td></tr>
+<tr><td>임대차</td><td>5천만 원 미만</td><td>0.5%</td><td>20만 원</td></tr>
+<tr><td>임대차</td><td>5천만 원~1억 원 미만</td><td>0.4%</td><td>30만 원</td></tr>
+<tr><td>임대차</td><td>1억~6억 원 미만</td><td>0.3%</td><td>없음</td></tr>
+<tr><td>임대차</td><td>6억~12억 원 미만</td><td>0.4%</td><td>없음</td></tr>
+<tr><td>임대차</td><td>12억~15억 원 미만</td><td>0.5%</td><td>없음</td></tr>
+<tr><td>임대차</td><td>15억 원 이상</td><td>0.6%</td><td>없음</td></tr></table>
+<p>월세는 거래금액을 <b>보증금 + 월세 × 100</b>으로 환산합니다. 그 합이 5천만 원 미만이면 월세에 70을 곱합니다.</p>
+<h3>자주 묻는 질문</h3>
+<details><summary>복비는 무조건 상한만큼 내야 하나요?</summary><p>아니요. 상한은 법이 정한 최대치이고 실제 금액은 그 안에서 협의합니다. 계약 전에 금액과 부가세 포함 여부를 정해 두는 것이 좋습니다.</p></details>
+<details><summary>지역마다 요율이 다른가요?</summary><p>실제 요율 한도는 중개사무소가 있는 시·도 조례로 정합니다. 현재 17개 시·도 조례는 시행규칙 별표 1과 같은 요율·한도액을 두고 있습니다.</p></details>
+<p class="hint">근거: 공인중개사법 제32조, 같은 법 시행규칙 제20조·별표 1. 확인일 2026년 12월 13일</p>
+</article>
+<div class="ad-slot">광고 자리 — 애드센스 승인 후 이 위치에 광고 코드를 넣습니다 (조작 버튼과 떨어뜨려 배치)</div><h2>이어서 계산해 보세요</h2><div class="related"><a href="../tools/move-in-total.html">입주 총비용 계산기<span>취득세·중개보수·이사·청소를 한 번에 더해 입주까지 필요한 현금을 봅니다.</span></a><a href="../tools/acquisition-tax.html">취득세 계산기<span>매매가와 면적을 넣으면 취득세·지방교육세·농어촌특별세를 나눠 보여줍니다.</span></a><a href="../tools/rent-conversion.html">전월세 전환율 계산기<span>보증금을 월세로 돌릴 때 법정 상한 안에서 월세가 얼마인지 계산합니다.</span></a></div></main><footer><div class="wrap"><div class="links"><a href="../about.html">소개·계산 원칙</a><a href="../privacy.html">개인정보처리방침</a><a href="../index.html">모든 계산기</a></div>
+<p>집돈계산기는 가입 없이 바로 쓰는 집 관련 돈 계산 도구입니다. 입력값은 서버로 보내지 않고 이 브라우저 안에서만 계산합니다.</p>
+<p>계산 결과는 2026년 12월 13일 기준 법령·요율을 적용한 참고용 추정치입니다. 실제 세액·보수·기간은 관할 기관, 계약 조건, 단지 규약에 따라 달라질 수 있으니 최종 결정 전 공식 기관에서 확인하세요.</p>
+<p>© 2026 집돈계산기</p></div></footer>
+<script src="../assets/app.js"></script><script>
+let deal='sale';
+segInit('dealSeg',v=>{deal=v;$('priceLabel').textContent=v==='sale'?'매매가':'보증금';$('monthlyField').style.display=v==='monthly'?'':'none';calc()});
+function calc(){
+  const price=num('price')*10000, monthly=num('monthly')*10000, vat=parseFloat($('vat').value);
+  let amount=price, note='';
+  if(deal==='monthly'){const r=monthlyDealAmount(price,monthly);amount=r.amount;note=`보증금 + 월세 × ${r.mult}`}
+  const b=brokerage(deal==='sale'?'sale':'rent',amount);
+  const fee=b.fee*vat;
+  $('total').textContent=won(fee);
+  $('rows').innerHTML=
+   `<div class="row"><span>거래금액${note?' ('+note+')':''}</span><b>${won(amount)}</b></div>`+
+   `<div class="row"><span>상한요율</span><b>${(b.rate*100).toFixed(1)}%</b></div>`+
+   `<div class="row"><span>한도액</span><b>${isFinite(b.cap)?won(b.cap):'없음'}</b></div>`;
+  $('copyBtn').onclick=e=>copyText(`중개보수 상한 ${won(fee)} (거래금액 ${won(amount)}, 상한요율 ${(b.rate*100).toFixed(1)}%)`,e.target);
+}
+bind(['price','monthly','vat'],calc);
+</script></body></html>

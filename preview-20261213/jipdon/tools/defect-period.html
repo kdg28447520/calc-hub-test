@@ -1,0 +1,85 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>하자보수 기간 계산기 | 집돈계산기</title><meta name="description" content="인도일·사용검사일과 공사 종류로 아파트 하자담보책임기간 D-day를 계산합니다.">
+<link rel="canonical" href="https://jipdon.example/tools/defect-period.html">
+<meta property="og:title" content="하자보수 기간 계산기 | 집돈계산기"><meta property="og:description" content="인도일·사용검사일과 공사 종류로 아파트 하자담보책임기간 D-day를 계산합니다.">
+<meta property="og:type" content="website"><meta property="og:image" content="https://jipdon.example/assets/hero.webp">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"하자보수 기간 계산기","applicationCategory":"FinanceApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}</script>
+</head><body>
+<header class="site"><div class="wrap nav"><a class="logo" href="../index.html">집돈<span>계산기</span></a>
+<nav><a href="../tools/move-in-total.html">입주 총비용</a><a href="../tools/acquisition-tax.html">취득세</a><a href="../tools/brokerage-fee.html">복비</a><a href="../tools/rent-conversion.html">전월세 전환</a><a href="../tools/repair-reserve.html">장충금 환급</a><a href="../tools/defect-period.html">하자보수 기간</a></nav></div></header>
+<main class="wrap page"><p class="crumb"><a href="../index.html">집돈계산기</a> › 하자보수 기간 계산기</p>
+<span class="eyebrow">공종별 D-day</span><h1>하자보수 기간 계산기</h1><p class="lead">도배는 2년, 방수는 5년. 내 집 하자는 언제까지 청구할 수 있는지 확인하세요.</p>
+
+<div class="calc-layout"><div class="panel">
+<div class="field"><label>어디에 문제가 생겼나요?</label><div class="seg" id="symptomSeg">
+<button data-v="2" class="on">도배·타일·마루</button><button data-v="3">창호·누수 배관·난방</button><button data-v="5">방수·외벽·지붕</button><button data-v="10">구조·기초</button></div>
+<span class="hint">증상만으로는 공종이 확정되지 않습니다. 원인 공사에 따라 기간이 달라질 수 있어요.</span></div>
+<div class="grid2">
+<div class="field"><label>공사 종류 (기간)</label><div class="input-row"><select id="years">
+<option value="2">마감공사 — 2년</option>
+<option value="3">설비·창호·전기·소방 등 — 3년</option>
+<option value="5">철근콘크리트·방수·지붕 등 — 5년</option>
+<option value="10">내력구조부·지반공사 — 10년</option>
+</select></div></div>
+<div class="field"><label>부분 구분</label><div class="input-row"><select id="part">
+<option value="전유부분(내 집 안)">전유부분 (내 집 안)</option>
+<option value="공용부분(복도·외벽·주차장)">공용부분 (복도·외벽·주차장)</option>
+</select></div></div>
+<div class="field"><label id="dateLabel">인도받은 날</label><div class="input-row"><input id="start" type="date"></div>
+<span class="hint" id="dateHint">전유부분은 입주자에게 인도한 날부터 셉니다</span></div>
+</div>
+<div class="field"><label>하자 내용 (문장에 들어갑니다)</label><div class="input-row"><input id="desc" type="text" placeholder="예: 거실 천장 누수 얼룩"></div></div>
+<div class="field"><label>관리사무소·사업주체에 보낼 문장</label><textarea class="msg" id="msg" readonly></textarea></div>
+</div>
+<div class="result"><div class="label">하자담보책임기간 경계 참고일</div><div class="big" id="total">-</div>
+<div class="rows" id="rows"></div>
+<button class="btn" id="copyBtn">문장 복사하기</button>
+<p class="note">기산일에 기간을 더한 참고일입니다. 법적 마지막 날은 공휴일 등 계산 방식에 따라 달라질 수 있으니 만료가 가까우면 미리 청구하세요.</p></div></div>
+
+<div class="ad-slot">광고 자리 — 애드센스 승인 후 이 위치에 광고 코드를 넣습니다 (조작 버튼과 떨어뜨려 배치)</div>
+<article class="prose">
+<h2>하자보수 기간은 공사 종류마다 다릅니다</h2>
+<table><tr><th>기간</th><th>공사 종류</th></tr>
+<tr><td>2년</td><td>마감공사 — 미장, 도장, 도배, 타일, 옥내가구, 주방기구, 가전제품</td></tr>
+<tr><td>3년</td><td>급·배수, 난방·냉방·환기, 가스, 목공사, 창호, 조경, 전기·전력, 소방, 단열, 잡공사 등</td></tr>
+<tr><td>5년</td><td>대지조성, 철근콘크리트, 철골, 조적, 지붕, 방수공사</td></tr>
+<tr><td>10년</td><td>내력구조부(내력벽·기둥·바닥·보·지붕틀·주계단), 기초·지정 등 지반공사</td></tr></table>
+<p>기간을 세는 날도 다릅니다. <b>내 집 안(전유부분)</b>은 입주자에게 인도한 날부터, <b>복도·외벽·주차장(공용부분)</b>은 사용검사일부터 셉니다. 이사한 날이나 잔금일, 등기일로 계산하면 틀립니다.</p>
+<h3>청구하면 어떻게 되나요?</h3>
+<p>담보책임기간 안에 사업주체에게 하자보수를 청구하면, 사업주체는 청구를 받은 날부터 15일 이내에 보수하거나 하자보수계획을 서면으로 알려야 합니다. 사진과 발견 날짜를 함께 남겨 두면 다툼이 줄어듭니다.</p>
+<h3>자주 묻는 질문</h3>
+<details><summary>물이 새는데 기간이 3년인가요, 5년인가요?</summary><p>원인이 배관(급·배수 3년)인지 방수층(방수공사 5년)인지에 따라 달라집니다. 증상만으로 확정하지 말고, 기간이 짧은 쪽 기준으로 먼저 청구를 남겨 두는 것이 안전합니다.</p></details>
+<details><summary>기간이 끝나기 전에 뭘 해야 하나요?</summary><p>사업주체는 기간 만료 30일 전까지 만료 예정일을 입주자대표회의에 알려야 합니다. 만료가 가까우면 발견한 하자를 목록으로 만들어 서면으로 청구해 두세요.</p></details>
+<p class="hint">근거: 공동주택관리법 제36조, 같은 법 시행령 제36조·제38조·별표 4. 확인일 2026년 12월 13일</p>
+</article>
+<div class="ad-slot">광고 자리 — 애드센스 승인 후 이 위치에 광고 코드를 넣습니다 (조작 버튼과 떨어뜨려 배치)</div><h2>이어서 계산해 보세요</h2><div class="related"><a href="../tools/move-in-total.html">입주 총비용 계산기<span>취득세·중개보수·이사·청소를 한 번에 더해 입주까지 필요한 현금을 봅니다.</span></a><a href="../tools/acquisition-tax.html">취득세 계산기<span>매매가와 면적을 넣으면 취득세·지방교육세·농어촌특별세를 나눠 보여줍니다.</span></a><a href="../tools/brokerage-fee.html">중개보수(복비) 계산기<span>매매·전세·월세 거래금액으로 중개보수 상한과 한도액을 계산합니다.</span></a></div></main><footer><div class="wrap"><div class="links"><a href="../about.html">소개·계산 원칙</a><a href="../privacy.html">개인정보처리방침</a><a href="../index.html">모든 계산기</a></div>
+<p>집돈계산기는 가입 없이 바로 쓰는 집 관련 돈 계산 도구입니다. 입력값은 서버로 보내지 않고 이 브라우저 안에서만 계산합니다.</p>
+<p>계산 결과는 2026년 12월 13일 기준 법령·요율을 적용한 참고용 추정치입니다. 실제 세액·보수·기간은 관할 기관, 계약 조건, 단지 규약에 따라 달라질 수 있으니 최종 결정 전 공식 기관에서 확인하세요.</p>
+<p>© 2026 집돈계산기</p></div></footer>
+<script src="../assets/app.js"></script><script>
+const today=new Date();const def=new Date(today.getFullYear()-1,today.getMonth(),today.getDate());
+$('start').value=def.toISOString().slice(0,10);
+segInit('symptomSeg',v=>{$('years').value=v;calc()});
+function calc(){
+  const years=parseInt($('years').value), part=$('part').value;
+  $('dateLabel').textContent=part.startsWith('전유')?'인도받은 날':'사용검사일';
+  $('dateHint').textContent=part.startsWith('전유')?'전유부분은 입주자에게 인도한 날부터 셉니다':'공용부분은 사용검사일(또는 사용승인일)부터 셉니다';
+  const start=new Date($('start').value+'T00:00:00');
+  if(isNaN(start)){$('total').textContent='날짜를 넣어 주세요';return}
+  const end=new Date(start);end.setFullYear(end.getFullYear()+years);
+  const dday=Math.ceil((end-new Date(new Date().toDateString()))/86400000);
+  const fmt=d=>`${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일`;
+  $('total').textContent=fmt(end);
+  $('rows').innerHTML=
+   `<div class="row"><span>구분</span><b>${part}</b></div>`+
+   `<div class="row"><span>기간</span><b>${years}년</b></div>`+
+   `<div class="row"><span>남은 기간</span><b>${dday>=0?'D-'+dday:'기간이 지났을 수 있어요'}</b></div>`;
+  const desc=$('desc').value.trim()||'하자 발생';
+  $('msg').value=`안녕하세요. 하자보수 청구를 드립니다.\n- 위치/내용: ${desc}\n- 구분: ${part}, 담보책임기간 ${years}년 (경계 참고일 ${fmt(end)})\n사진을 첨부하니 확인 후 보수 일정 또는 하자보수계획을 알려 주시기 바랍니다.`;
+  $('copyBtn').onclick=e=>copyText($('msg').value,e.target);
+}
+bind(['years','part','start','desc'],calc);
+</script></body></html>
