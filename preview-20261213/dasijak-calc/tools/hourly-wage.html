@@ -1,0 +1,66 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>월급 시급 환산 계산기 | 다시출근 급여계산기</title><meta name="description" content="월급을 시급으로, 시급을 월급으로 환산합니다. 주휴 포함 기준입니다.">
+<link rel="canonical" href="https://dasijak.co.kr/calc/tools/hourly-wage.html">
+<link rel="stylesheet" href="../assets/style.css"></head><body>
+<header class="site"><div class="wrap nav"><a class="logo" href="../../index.html">다시출근 <span>급여계산기</span></a>
+<nav><a href="../tools/weekly-holiday.html">주휴수당</a><a href="../tools/annual-leave.html">연차</a><a href="../tools/severance.html">퇴직금</a><a href="../tools/unemployment.html">실업급여</a><a href="../tools/take-home.html">연봉 실수령액</a></nav></div></header>
+
+<main class="wrap page"><p class="crumb"><a href="../index.html">일한만큼</a> › 월급 시급 환산 계산기</p>
+<span class="eyebrow">통상시급 구하기</span><h1>월급 시급 환산 계산기</h1><p class="lead">월급을 시급으로, 시급을 월급으로 환산합니다. 주휴 포함 기준입니다.</p>
+<div class="calc-layout"><div class="panel">
+<div class="seg" id="modeSeg"><button data-v="monthly" class="on">월급 → 시급</button><button data-v="hourly">시급 → 월급</button></div>
+<div class="grid2">
+<div class="field"><label id="amountLabel">월 통상임금</label><div class="input-row"><input id="amount" type="number" value="300" min="0"><span class="unit" id="amountUnit">만원</span></div></div>
+<div class="field"><label>1주 근로시간</label><div class="input-row"><input id="hours" type="number" value="40" min="0" max="52"><span class="unit">시간</span></div></div>
+</div></div>
+<div class="result"><div class="label" id="resultLabel">통상시급</div><div class="big" id="total">-</div>
+<div class="rows" id="rows"></div><button class="btn" id="copyBtn">결과 복사하기</button>
+<p class="note">월 소정근로시간은 주휴를 포함해 계산합니다.</p></div></div>
+<div class="ad-slot">광고 자리 — 애드센스 승인 후 이 위치에 광고 코드를 넣습니다 (조작 버튼과 떨어뜨려 배치)</div>
+<article class="prose"><h2>월급을 시급으로 나누면 왜 209로 나누나요?</h2>
+<p>주 40시간 근무자의 월 소정근로시간은 주휴 8시간을 포함해 약 209시간입니다. 그래서 통상시급은 월 통상임금 ÷ 209시간으로 구합니다. 단순히 월급을 4주로 나눈 값보다 시급이 낮게 나오는 이유입니다.</p>
+<table><tr><th>월급</th><th>통상시급 (209시간)</th></tr>
+<tr><td>223만 6,300원 (2027년 최저)</td><td>10,700원</td></tr>
+<tr><td>300만 원</td><td>약 14,354원</td></tr>
+<tr><td>400만 원</td><td>약 19,139원</td></tr>
+<tr><td>500만 원</td><td>약 23,923원</td></tr></table>
+<p>통상시급은 연장·야간수당과 연차수당의 기준이 됩니다. 내 시급이 최저임금 이상인지도 이 값으로 판단합니다.</p>
+<h3>자주 묻는 질문</h3>
+<details><summary>상여금도 통상임금에 들어가나요?</summary><p>정기적·일률적·고정적으로 지급되는 상여금은 통상임금에 포함될 수 있습니다. 지급 조건에 따라 판단이 달라집니다.</p></details>
+<details><summary>주 40시간이 아니면 몇 시간으로 나누나요?</summary><p>주 근로시간에 주휴시간을 더한 뒤 월 단위로 환산한 시간이 기준입니다. 이 계산기가 자동으로 구해 줍니다.</p></details>
+<p class="hint">근거: 근로기준법 시행령 제6조. 확인일 2026년 12월 13일</p></article>
+<div class="ad-slot">광고 자리 — 애드센스 승인 후 이 위치에 광고 코드를 넣습니다 (조작 버튼과 떨어뜨려 배치)</div>
+<h2>이어서 계산해 보세요</h2><div class="related"><a </div>
+</main><footer><div class="wrap"><div class="links"><a href="../about.html">소개·계산 원칙</a><a href="../../privacy.html">개인정보처리방침</a><a href="../index.html">모든 계산기</a></div>
+<p>계산 결과는 2026년 12월 13일 기준 법령·요율을 적용한 참고용 추정치이며 법률 자문이 아닙니다. 실제 지급액은 회사 산정 방식과 고용센터 심사에 따라 달라질 수 있으니 고용노동부(1350)나 노무사에게 확인하세요.</p>
+<p>© 2026 다시출근</p></div></footer>
+<script src="../assets/app.js"></script><script>let mode='monthly';
+segInit('modeSeg',v=>{mode=v;
+  $('amountLabel').textContent=mode==='monthly'?'월 통상임금':'시급';
+  $('amountUnit').textContent=mode==='monthly'?'만원':'원';
+  $('amount').value=mode==='monthly'?300:14354;
+  $('resultLabel').textContent=mode==='monthly'?'통상시급':'월 환산 급여';
+  calc()});
+function calc(){
+  const hours=num('hours');
+  const hol=hours>=15?Math.min(8,hours/40*8):0;
+  const monthlyHours=Math.round((hours+hol)*365/12/7);
+  let result, rows;
+  if(mode==='monthly'){
+    const monthly=num('amount')*10000;
+    result=monthly/monthlyHours;
+    rows=`<div class="row"><span>월 소정근로시간</span><b>${monthlyHours}시간</b></div>`+
+         `<div class="row"><span>최저임금 점검</span><b>${result>=10700?'2027년 최저시급 이상':'2027년 최저시급(10,700원) 미만'}</b></div>`;
+  }else{
+    const wage=num('amount');
+    result=wage*monthlyHours;
+    rows=`<div class="row"><span>월 소정근로시간</span><b>${monthlyHours}시간</b></div>`+
+         `<div class="row"><span>연봉 환산</span><b>${won(result*12)}</b></div>`;
+  }
+  $('total').textContent=won(result);
+  $('rows').innerHTML=rows;
+  $('copyBtn').onclick=e=>copyText(`${$('resultLabel').textContent} ${won(result)} (월 ${monthlyHours}시간 기준)`,e.target);
+}
+bind(['amount','hours'],calc);</script></body></html>

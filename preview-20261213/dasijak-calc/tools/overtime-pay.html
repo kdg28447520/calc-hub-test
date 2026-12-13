@@ -1,0 +1,58 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>연장·야간·휴일수당 계산기 | 다시출근 급여계산기</title><meta name="description" content="통상시급과 연장·야간·휴일 근로시간으로 가산수당을 계산합니다.">
+<link rel="canonical" href="https://dasijak.co.kr/calc/tools/overtime-pay.html">
+<link rel="stylesheet" href="../assets/style.css"></head><body>
+<header class="site"><div class="wrap nav"><a class="logo" href="../../index.html">다시출근 <span>급여계산기</span></a>
+<nav><a href="../tools/weekly-holiday.html">주휴수당</a><a href="../tools/annual-leave.html">연차</a><a href="../tools/severance.html">퇴직금</a><a href="../tools/unemployment.html">실업급여</a><a href="../tools/take-home.html">연봉 실수령액</a></nav></div></header>
+
+<main class="wrap page"><p class="crumb"><a href="../index.html">일한만큼</a> › 연장·야간·휴일수당 계산기</p>
+<span class="eyebrow">가산수당</span><h1>연장·야간·휴일수당 계산기</h1><p class="lead">통상시급과 연장·야간·휴일 근로시간으로 가산수당을 계산합니다.</p>
+<div class="calc-layout"><div class="panel"><div class="grid2">
+<div class="field"><label>월 통상임금</label><div class="input-row"><input id="pay" type="number" value="300" min="0"><span class="unit">만원</span></div><span class="hint">기본급 + 고정 수당</span></div>
+<div class="field"><label>사업장 규모</label><div class="input-row"><select id="size"><option value="1">5인 이상 (가산 적용)</option><option value="0">5인 미만 (가산 없음)</option></select></div></div>
+<div class="field"><label>연장근로</label><div class="input-row"><input id="ot" type="number" value="10" min="0"><span class="unit">시간</span></div></div>
+<div class="field"><label>야간근로 (22~06시)</label><div class="input-row"><input id="night" type="number" value="0" min="0"><span class="unit">시간</span></div></div>
+<div class="field"><label>휴일근로 (8시간 이내)</label><div class="input-row"><input id="hol" type="number" value="0" min="0"><span class="unit">시간</span></div></div>
+<div class="field"><label>휴일근로 (8시간 초과)</label><div class="input-row"><input id="hol2" type="number" value="0" min="0"><span class="unit">시간</span></div></div>
+</div></div>
+<div class="result"><div class="label">가산수당 합계</div><div class="big" id="total">-</div>
+<div class="rows" id="rows"></div><button class="btn" id="copyBtn">결과 복사하기</button>
+<p class="note">연장근로가 야간에도 해당하면 두 가산이 겹쳐 붙습니다. 입력한 시간은 각각 따로 계산합니다.</p></div></div>
+<div class="ad-slot">광고 자리 — 애드센스 승인 후 이 위치에 광고 코드를 넣습니다 (조작 버튼과 떨어뜨려 배치)</div>
+<article class="prose"><h2>가산수당은 몇 배인가요?</h2>
+<p>5인 이상 사업장에서는 연장근로에 통상임금의 50%, 야간근로(밤 10시~새벽 6시)에 50%, 휴일근로에 8시간 이내 50%, 8시간 초과분은 100%가 가산됩니다. 연장근로가 야간에 이뤄지면 가산이 겹쳐 총 2배가 됩니다.</p>
+<table><tr><th>구분</th><th>지급 배율</th></tr>
+<tr><td>연장근로</td><td>1.5배</td></tr>
+<tr><td>야간근로</td><td>0.5배 가산</td></tr>
+<tr><td>휴일근로 8시간 이내</td><td>1.5배</td></tr>
+<tr><td>휴일근로 8시간 초과</td><td>2배</td></tr>
+<tr><td>연장 + 야간</td><td>2배</td></tr></table>
+<p>통상시급은 월 통상임금을 월 소정근로시간(주 40시간 기준 209시간)으로 나눠 구합니다. 5인 미만 사업장은 가산수당 규정이 적용되지 않아 일한 시간만큼만 지급됩니다.</p>
+<h3>자주 묻는 질문</h3>
+<details><summary>포괄임금제면 연장수당이 없나요?</summary><p>포괄임금 약정이 있어도 실제 연장근로가 약정한 시간을 넘으면 초과분은 추가로 청구할 수 있는 경우가 많습니다. 계약서의 포괄 항목과 실제 근무 기록을 비교하세요.</p></details>
+<details><summary>대체휴무로 대신할 수 있나요?</summary><p>근로자대표와의 서면 합의가 있으면 연장·야간·휴일근로에 대해 휴가를 주는 보상휴가제가 가능합니다.</p></details>
+<p class="hint">근거: 근로기준법 제56조. 확인일 2026년 12월 13일</p></article>
+<div class="ad-slot">광고 자리 — 애드센스 승인 후 이 위치에 광고 코드를 넣습니다 (조작 버튼과 떨어뜨려 배치)</div>
+<h2>이어서 계산해 보세요</h2><div class="related"><a </div>
+</main><footer><div class="wrap"><div class="links"><a href="../about.html">소개·계산 원칙</a><a href="../../privacy.html">개인정보처리방침</a><a href="../index.html">모든 계산기</a></div>
+<p>계산 결과는 2026년 12월 13일 기준 법령·요율을 적용한 참고용 추정치이며 법률 자문이 아닙니다. 실제 지급액은 회사 산정 방식과 고용센터 심사에 따라 달라질 수 있으니 고용노동부(1350)나 노무사에게 확인하세요.</p>
+<p>© 2026 다시출근</p></div></footer>
+<script src="../assets/app.js"></script><script>function calc(){
+  const hourly=num('pay')*10000/209;
+  const big=$('size').value==='1';
+  const ot=num('ot'), night=num('night'), hol=num('hol'), hol2=num('hol2');
+  const otPay=hourly*ot*(big?1.5:1);
+  const nightPay=hourly*night*(big?0.5:0);
+  const holPay=hourly*hol*(big?1.5:1)+hourly*hol2*(big?2:1);
+  const total=otPay+nightPay+holPay;
+  $('total').textContent=won(total);
+  $('rows').innerHTML=
+   `<div class="row"><span>통상시급</span><b>${won(hourly)}</b></div>`+
+   `<div class="row"><span>연장근로수당</span><b>${won(otPay)}</b></div>`+
+   `<div class="row"><span>야간 가산</span><b>${won(nightPay)}</b></div>`+
+   `<div class="row"><span>휴일근로수당</span><b>${won(holPay)}</b></div>`;
+  $('copyBtn').onclick=e=>copyText(`가산수당 합계 ${won(total)} (통상시급 ${won(hourly)})`,e.target);
+}
+bind(['pay','size','ot','night','hol','hol2'],calc);</script></body></html>

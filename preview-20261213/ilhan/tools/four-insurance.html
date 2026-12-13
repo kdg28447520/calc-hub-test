@@ -1,0 +1,53 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4대보험 계산기 | 일한만큼</title><meta name="description" content="월급에서 국민연금·건강보험·장기요양·고용보험이 각각 얼마 빠지는지 계산합니다.">
+<link rel="canonical" href="https://ilhankmankeum.example/tools/four-insurance.html">
+<link rel="stylesheet" href="../assets/style.css"></head><body>
+<header class="site"><div class="wrap nav"><a class="logo" href="../index.html">일한<span>만큼</span></a>
+<nav><a href="../tools/weekly-holiday.html">주휴수당</a><a href="../tools/annual-leave.html">연차</a><a href="../tools/severance.html">퇴직금</a><a href="../tools/unemployment.html">실업급여</a><a href="../tools/take-home.html">연봉 실수령액</a></nav></div></header>
+
+<main class="wrap page"><p class="crumb"><a href="../index.html">일한만큼</a> › 4대보험 계산기</p>
+<span class="eyebrow">2027년 요율</span><h1>4대보험 계산기</h1><p class="lead">월급에서 국민연금·건강보험·장기요양·고용보험이 각각 얼마 빠지는지 계산합니다.</p>
+<div class="calc-layout"><div class="panel"><div class="grid2">
+<div class="field"><label>월 급여 (세전)</label><div class="input-row"><input id="pay" type="number" value="300" min="0"><span class="unit">만원</span></div></div>
+<div class="field"><label>기준 연도</label><div class="input-row"><select id="year"><option value="2027" selected>2027년</option><option value="2026">2026년</option></select></div></div>
+</div><p class="hint">근로자 부담분만 계산합니다. 회사 부담분은 아래에 함께 표시됩니다.</p></div>
+<div class="result"><div class="label">근로자 부담 합계</div><div class="big" id="total">-</div>
+<div class="rows" id="rows"></div><button class="btn" id="copyBtn">결과 복사하기</button>
+<p class="note">소득세는 포함하지 않았습니다. 실수령액은 연봉 실수령액 계산기에서 보세요.</p></div></div>
+<div class="ad-slot">광고 자리 — 애드센스 승인 후 이 위치에 광고 코드를 넣습니다 (조작 버튼과 떨어뜨려 배치)</div>
+<article class="prose"><h2>4대보험, 월급에서 얼마 빠지나요?</h2>
+<p>직장인은 국민연금, 건강보험, 장기요양보험, 고용보험을 회사와 나눠 냅니다. 2027년에는 국민연금 근로자 부담이 4.75%에서 <b>5%</b>로 오르고, 건강보험료율 7.19%는 동결, 장기요양보험료는 건강보험료의 13.14%에서 13.90%로 오릅니다. 고용보험 요율 인상안(0.9%→1.0%)은 확정 전이라 0.9%로 계산합니다.</p>
+<table><tr><th>항목</th><th>2026년 근로자</th><th>2027년 근로자</th></tr>
+<tr><td>국민연금</td><td>4.75%</td><td>5%</td></tr>
+<tr><td>건강보험</td><td>3.595%</td><td>3.595%</td></tr>
+<tr><td>장기요양</td><td>건강보험료의 13.14%</td><td>건강보험료의 13.90%</td></tr>
+<tr><td>고용보험</td><td>0.9%</td><td>0.9% (인상안 확정 전)</td></tr></table>
+<p>월급 300만 원이면 2027년 근로자 부담은 약 29만 9,840원으로, 2026년보다 약 8,320원 늘어납니다.</p>
+<h3>자주 묻는 질문</h3>
+<details><summary>국민연금은 상한이 있나요?</summary><p>기준소득월액에 상한과 하한이 있어, 월급이 아주 높으면 그 이상은 보험료가 늘지 않습니다. 상한액은 매년 조정됩니다.</p></details>
+<details><summary>산재보험은 왜 안 빠지나요?</summary><p>산재보험료는 전액 사업주가 부담합니다. 근로자 월급에서 빠지지 않습니다.</p></details>
+<p class="hint">근거: 국민연금법, 국민건강보험법, 고용보험법. 확인일 2026년 12월 13일</p></article>
+<div class="ad-slot">광고 자리 — 애드센스 승인 후 이 위치에 광고 코드를 넣습니다 (조작 버튼과 떨어뜨려 배치)</div>
+<h2>이어서 계산해 보세요</h2><div class="related"><a </div>
+</main><footer><div class="wrap"><div class="links"><a href="../about.html">소개·계산 원칙</a><a href="../privacy.html">개인정보처리방침</a><a href="../index.html">모든 계산기</a></div>
+<p>계산 결과는 2026년 12월 13일 기준 법령·요율을 적용한 참고용 추정치이며 법률 자문이 아닙니다. 실제 지급액은 회사 산정 방식과 고용센터 심사에 따라 달라질 수 있으니 고용노동부(1350)나 노무사에게 확인하세요.</p>
+<p>© 2026 일한만큼</p></div></footer>
+<script src="../assets/app.js"></script><script>function calc(){
+  const pay=num('pay')*10000, year=$('year').value;
+  const pension=pay*(year==='2027'?0.05:0.0475);
+  const health=pay*0.03595;
+  const ltc=health*(year==='2027'?0.1390:0.1314);
+  const employ=pay*0.009;
+  const total=pension+health+ltc+employ;
+  $('total').textContent=won(total);
+  $('rows').innerHTML=
+   `<div class="row"><span>국민연금</span><b>${won(pension)}</b></div>`+
+   `<div class="row"><span>건강보험</span><b>${won(health)}</b></div>`+
+   `<div class="row"><span>장기요양보험</span><b>${won(ltc)}</b></div>`+
+   `<div class="row"><span>고용보험</span><b>${won(employ)}</b></div>`+
+   `<div class="row"><span>회사 부담 합계 (산재 제외)</span><b>${won(total)}</b></div>`;
+  $('copyBtn').onclick=e=>copyText(`월급 ${won(pay)} 4대보험 근로자 부담 ${won(total)} (${year}년 기준)`,e.target);
+}
+bind(['pay','year'],calc);</script></body></html>

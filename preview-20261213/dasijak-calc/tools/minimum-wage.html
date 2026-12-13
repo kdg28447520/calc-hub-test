@@ -1,0 +1,47 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>최저임금 월급 계산기 | 다시출근 급여계산기</title><meta name="description" content="2027년 최저시급으로 주휴 포함 월급과 연봉을 계산합니다.">
+<link rel="canonical" href="https://dasijak.co.kr/calc/tools/minimum-wage.html">
+<link rel="stylesheet" href="../assets/style.css"></head><body>
+<header class="site"><div class="wrap nav"><a class="logo" href="../../index.html">다시출근 <span>급여계산기</span></a>
+<nav><a href="../tools/weekly-holiday.html">주휴수당</a><a href="../tools/annual-leave.html">연차</a><a href="../tools/severance.html">퇴직금</a><a href="../tools/unemployment.html">실업급여</a><a href="../tools/take-home.html">연봉 실수령액</a></nav></div></header>
+
+<main class="wrap page"><p class="crumb"><a href="../index.html">일한만큼</a> › 최저임금 월급 계산기</p>
+<span class="eyebrow">2027년 시급 10,700원</span><h1>최저임금 월급 계산기</h1><p class="lead">2027년 최저시급으로 주휴 포함 월급과 연봉을 계산합니다.</p>
+<div class="calc-layout"><div class="panel"><div class="grid2">
+<div class="field"><label>시급</label><div class="input-row"><input id="wage" type="number" value="10700" min="0"><span class="unit">원</span></div><span class="hint">2027년 최저시급 10,700원</span></div>
+<div class="field"><label>1주 근로시간</label><div class="input-row"><input id="hours" type="number" value="40" min="0" max="52"><span class="unit">시간</span></div></div>
+</div></div>
+<div class="result"><div class="label">월 환산 급여 (주휴 포함)</div><div class="big" id="total">-</div>
+<div class="rows" id="rows"></div><button class="btn" id="copyBtn">결과 복사하기</button>
+<p class="note">세전 금액입니다. 4대보험과 세금을 뺀 실수령액은 연봉 실수령액 계산기에서 보세요.</p></div></div>
+<div class="ad-slot">광고 자리 — 애드센스 승인 후 이 위치에 광고 코드를 넣습니다 (조작 버튼과 떨어뜨려 배치)</div>
+<article class="prose"><h2>최저임금 월급은 어떻게 정해지나요?</h2>
+<p>주 40시간 근무하면 주휴 8시간이 붙어 월 소정근로시간은 209시간이 됩니다. 2027년 최저시급 10,700원 × 209시간 = <b>2,236,300원</b>이 최저 월급입니다. 2026년 2,156,880원에서 79,420원 오릅니다.</p>
+<table><tr><th>연도</th><th>최저시급</th><th>월급 (209시간)</th></tr>
+<tr><td>2025년</td><td>10,030원</td><td>2,096,270원</td></tr>
+<tr><td>2026년</td><td>10,320원</td><td>2,156,880원</td></tr>
+<tr><td>2027년</td><td>10,700원</td><td>2,236,300원</td></tr></table>
+<h3>자주 묻는 질문</h3>
+<details><summary>수습 기간에는 덜 줘도 되나요?</summary><p>1년 이상 근로계약을 맺고 단순노무직이 아닌 경우, 수습 3개월 동안 최저임금의 90%까지 감액할 수 있습니다. 단기 알바에는 적용되지 않는 경우가 많습니다.</p></details>
+<details><summary>식대·교통비가 최저임금에 포함되나요?</summary><p>매월 정기적으로 지급되는 상여금과 복리후생비는 최저임금 산입 범위에 단계적으로 포함되어 왔습니다. 급여 구성에 따라 판단이 달라지니 급여명세서 항목을 확인하세요.</p></details>
+<p class="hint">근거: 최저임금법, 고용노동부 고시. 확인일 2026년 12월 13일</p></article>
+<div class="ad-slot">광고 자리 — 애드센스 승인 후 이 위치에 광고 코드를 넣습니다 (조작 버튼과 떨어뜨려 배치)</div>
+<h2>이어서 계산해 보세요</h2><div class="related"><a </div>
+</main><footer><div class="wrap"><div class="links"><a href="../about.html">소개·계산 원칙</a><a href="../../privacy.html">개인정보처리방침</a><a href="../index.html">모든 계산기</a></div>
+<p>계산 결과는 2026년 12월 13일 기준 법령·요율을 적용한 참고용 추정치이며 법률 자문이 아닙니다. 실제 지급액은 회사 산정 방식과 고용센터 심사에 따라 달라질 수 있으니 고용노동부(1350)나 노무사에게 확인하세요.</p>
+<p>© 2026 다시출근</p></div></footer>
+<script src="../assets/app.js"></script><script>function calc(){
+  const wage=num('wage'), hours=num('hours');
+  const hol=hours>=15?Math.min(8,hours/40*8):0;
+  const monthlyHours=Math.round((hours+hol)*365/12/7);
+  const monthly=monthlyHours*wage;
+  $('total').textContent=won(monthly);
+  $('rows').innerHTML=
+   `<div class="row"><span>월 소정근로시간 (주휴 포함)</span><b>${monthlyHours}시간</b></div>`+
+   `<div class="row"><span>연봉 환산</span><b>${won(monthly*12)}</b></div>`+
+   `<div class="row"><span>최저임금 점검</span><b>${wage>=10700?'2027년 최저시급 이상':'2027년 최저시급(10,700원) 미만'}</b></div>`;
+  $('copyBtn').onclick=e=>copyText(`시급 ${won(wage)}, 주 ${hours}시간 근무 시 월 환산 급여 ${won(monthly)} (주휴 포함)`,e.target);
+}
+bind(['wage','hours'],calc);</script></body></html>
