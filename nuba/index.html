@@ -609,6 +609,13 @@
     catch (e) { return false; }
   }
 
+  /** 3사 중 살아 있는 내비를 빠른 순으로 — 동일 시간일 때는 화면 목록 순서(티맵·네이버·카카오)를 따른다 */
+  function rankedNavis(res) {
+    const base = Object.keys(NAVIS);
+    return base.filter(k => res && res[k] && res[k].ok)
+      .sort((a, b) => (res[a].minutes - res[b].minutes) || (base.indexOf(a) - base.indexOf(b)));
+  }
+
   let currentCta = null;        /* { key, app, web, destName } — 지금 CTA 가 가리키는 내비 */
   let ctaFallbackTimer = null;
 
@@ -1951,7 +1958,7 @@
     const k = state.activeNavi;
     const r = res[k];
     if (!r || !r.ok) return;
-    const ranked = Object.keys(NAVIS).filter(x => res[x] && res[x].ok).sort((a, b) => res[a].minutes - res[b].minutes);
+    const ranked = rankedNavis(res);
     const fastest = ranked[0];
     const isFastest = k === fastest;
 
@@ -2192,8 +2199,7 @@
       const okCount = [tmap, kakao, naver].filter(r => r.ok).length;
 
       renderPresetChips(presetKey || null);
-      const fastestKey = ['tmap', 'kakao', 'naver'].filter(k => state.results[k].ok)
-        .sort((a, b) => state.results[a].minutes - state.results[b].minutes)[0];
+      const fastestKey = rankedNavis(state.results)[0];
       state.activeNavi = fastestKey || 'tmap';
       renderRows();
       if (fastestKey) pickNavi(fastestKey);
