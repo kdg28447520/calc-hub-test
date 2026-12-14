@@ -151,9 +151,10 @@
       .kpi-metric-row #kpiRouteNote { display: none !important; }
       .comparison-list-row { padding: 4px 10px !important; gap: 3px !important; }
       .navi-row-item { padding: 5px 10px !important; margin-bottom: 3px !important; }
-      .action-bar-row { padding: 4px 12px !important; }
-      .action-bar-row a { height: 38px !important; }
+      .action-bar-row { display: none !important; }
       .api-note { display: none !important; }
+      .quick-row { padding: 4px 12px 2px !important; }
+      #winCta { padding: 6px 12px 0 !important; }
     }
 
     /* 폰 폭에서만: 상단 칩이 화면 밖으로 밀리지 않게 줄바꿈 허용 (좁은 지도 칸에선 적용 안 함) */
@@ -166,10 +167,13 @@
       .map-legend, .map-routename { display: none !important; }
     }
 
-    /* 화면이 낮은 폰(높이 800px 이하): 지도·안내문을 줄여 비교 카드 3개 자리를 지킨다 */
-    @media (max-width: 639px) and (max-height: 800px) {
-      .map-sheet { height: 26vh; height: 26dvh; }
+    /* 화면이 낮은 폰(높이 900px 이하): 지도·안내문을 줄여 1위 출발 버튼과 비교 카드 3개 자리를 지킨다 */
+    @media (max-width: 639px) and (max-height: 900px) {
+      .map-sheet { height: 25vh; height: 25dvh; }
       #tossBannerNote { display: none !important; }
+      .navi-row-item { padding: 4px 10px !important; }
+      #winCta { padding-top: 4px !important; }
+      .search-box-card { padding: 8px !important; }
     }
 
     /* 아주 낮은 화면(가로 모드 폰)에서는 지도 비중을 낮춰 조작 영역을 확보 */
@@ -188,6 +192,19 @@
     /* 내 즐겨찾기 칩 — 길게 누르기(출발지) 때 iOS 확대/콜아웃 방지 */
     .fav-chip { touch-action: manipulation; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
     .fav-row { min-height: 26px; }
+
+    /* 상단 원터치 경로 칩 — 한 줄 가로 스크롤, 최소 터치 높이 확보 */
+    .quick-chip { touch-action: manipulation; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; min-height: 32px; }
+    .quick-chip-main { min-height: 32px; }
+    .quick-chip-del { min-height: 32px; min-width: 28px; }
+
+    /* 출발 시각 세그먼트 — 지금 출발 / 30분 뒤 */
+    .seg-btn { min-height: 28px; white-space: nowrap; }
+
+    /* 1위 원터치 출발 CTA */
+    .cta-1st { background: #131416; }
+    .cta-1st:hover { background: #2A2B2D; }
+    .cta-1st:active { transform: scale(0.99); }
 
     .radar-pulse { box-shadow: 0 0 0 0 rgba(30, 123, 79, 0.6); animation: pulse-green 2s infinite; }
     @keyframes pulse-green {
@@ -245,9 +262,34 @@
         <span id="tossBannerNote" class="block pt-1 text-center text-[10px] font-medium text-[#8A8C8E] leading-tight">오늘 웹 무료 비교 2회 남음 · 토스 앱은 무제한</span>
       </a>
 
+      <!-- 원터치 경로 — 출근길·퇴근길·자주 가는 곳·저장한 길 (이 기기 localStorage에만 저장) -->
+      <div class="quick-row shrink-0 px-3 pt-2 pb-1 border-b border-[#F0F1F2] bg-white">
+        <div class="flex items-center gap-1.5 overflow-x-auto hide-scrollbar" id="favChips" aria-label="원터치 경로"></div>
+      </div>
+
+      <!-- 원터치 경로 저장 패널 -->
+      <div id="quickPanel" class="hidden shrink-0 mx-3 mb-1 bg-white border border-[#E8EAEC] rounded-lg p-2.5 shadow-lg space-y-2 z-20">
+        <div class="flex items-center justify-between pb-1.5 border-b border-[#F0F1F2]">
+          <span class="text-[11px] font-bold text-[#131416]">⚡ 이 길 저장</span>
+          <button type="button" onclick="closeQuickPanel()" class="text-[11px] text-[#8A8C8E] hover:text-[#131416]">닫기 ✕</button>
+        </div>
+        <p id="quickRoutePreview" class="text-[10.5px] leading-relaxed text-[#5D5F60]">–</p>
+        <div class="flex items-center gap-1.5">
+          <label for="quickAlias" class="text-[10px] font-semibold text-[#5D5F60] shrink-0">이름</label>
+          <input id="quickAlias" type="text" maxlength="10" placeholder="출근, 주말 나들이"
+            class="w-full text-xs font-semibold text-[#131416] bg-[#F9FBFC] border border-[#E8EAEC] rounded-md px-2 py-1.5 focus:outline-none focus:border-[#131416] placeholder-[#8A8C8E]"
+            onkeydown="if(event.key === 'Enter') commitQuickRoute()">
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button type="button" id="btnQuickSave" onclick="commitQuickRoute()" class="flex-1 py-1.5 rounded-md bg-[#131416] hover:bg-[#2C2E33] text-white text-[11px] font-bold transition-all">저장</button>
+          <button type="button" onclick="closeQuickPanel()" class="px-3 py-1.5 rounded-md bg-white border border-[#E8EAEC] text-[11px] font-semibold text-[#5D5F60] hover:text-[#131416] transition-all">취소</button>
+        </div>
+        <p class="text-[10px] leading-relaxed text-[#8A8C8E]">지금 화면의 출발지·도착지를 그대로 저장해요. 칩을 누르면 3사 비교가 바로 시작됩니다(이 기기에만 저장).</p>
+      </div>
+
       <!-- Search box -->
       <div class="search-box-row px-4 py-2.5 border-b border-[#E8EAEC] bg-[#F9FBFC] shrink-0 space-y-2">
-        <div class="relative bg-white rounded-lg border border-[#E8EAEC] p-2.5 shadow-sm space-y-2">
+        <div class="relative bg-white rounded-lg border border-[#E8EAEC] p-2.5 shadow-sm space-y-2 search-box-card">
 
           <button onclick="swapOriginDest()" class="absolute right-2.5 top-[38px] -translate-y-1/2 w-7 h-7 rounded-full bg-white border border-[#E8EAEC] shadow-sm flex items-center justify-center text-[#5D5F60] hover:text-[#131416] hover:border-[#CDCED1] transition-all z-10" title="출발지/도착지 바꾸기">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/></svg>
@@ -295,9 +337,6 @@
           </div>
           <div class="space-y-1 max-h-56 overflow-y-auto pt-1" id="dropdownList"></div>
         </div>
-
-        <!-- 내 즐겨찾기 (이 기기 localStorage에만 저장 — 다른 사람과 공유되지 않음) -->
-        <div class="fav-row flex items-center gap-1.5 overflow-x-auto hide-scrollbar pt-0.5" id="favChips" aria-label="내 즐겨찾기"></div>
 
         <!-- 즐겨찾기 저장 패널 -->
         <div id="favPanel" class="hidden bg-white border border-[#E8EAEC] rounded-lg p-2.5 shadow-lg space-y-2 z-20">
@@ -368,8 +407,43 @@
         </p>
       </div>
 
+      <!-- 1위 원터치 출발 — 비교가 끝나면 가장 빠른 내비로 바로 연결 (앱 딥링크 · 앱이 없으면 웹 지도) -->
+      <div id="winCta" class="hidden px-3 pt-1.5 shrink-0 bg-white">
+        <a id="btnPrimary" href="#" role="button"
+           class="cta-1st w-full h-12 rounded-lg text-white font-bold text-[13.5px] flex items-center justify-center gap-2 shadow-sm transition-all">
+          <span id="btnPrimaryText">가장 빠른 내비로 출발하기</span>
+          <svg class="w-4 h-4 text-[#10B981] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+        </a>
+        <div class="flex items-center justify-between gap-2 pt-0.5 min-h-[24px]">
+          <span id="winCtaMeta" class="text-[10.5px] font-semibold text-[#5D5F60] truncate">1위 · –분</span>
+          <div class="flex items-center gap-0.5 p-0.5 rounded-md bg-[#F4F6F8] border border-[#E8EAEC] shrink-0" role="group" aria-label="출발 시각 기준">
+            <button type="button" id="segNow" onclick="setDepartOffset(0)" aria-pressed="true"
+              class="seg-btn px-2 rounded text-[10.5px] font-bold bg-white text-[#131416] shadow-sm transition-all">지금 출발</button>
+            <button type="button" id="segLater" onclick="setDepartOffset(30)" aria-pressed="false"
+              class="seg-btn px-2 rounded text-[10.5px] font-medium text-[#5D5F60] transition-all">30분 뒤</button>
+          </div>
+        </div>
+        <button type="button" id="btnWinFallback"
+          class="hidden w-full h-11 mt-1 rounded-lg border border-[#E8EAEC] bg-white text-[11.5px] font-semibold text-[#1D4ED8] hover:bg-[#F5F9FF] transition-all">앱이 안 열렸나요? 웹 지도로 열기</button>
+        <p id="timeNote" class="hidden pt-0.5 text-[10px] leading-relaxed text-[#5D5F60]">30분 뒤 출발 · 소요시간은 지금 실측값</p>
+      </div>
+
       <!-- Comparison rows (rendered live) -->
       <div class="comparison-list-row p-3 space-y-2 overflow-y-auto hide-scrollbar flex-1 bg-[#F9FBFC]/60" id="naviItemsList">
+        <!-- 리뷰·별점 유도 — 토스 미니앱에서 비교 3회 이상 쓴 유저에게만, 닫으면 7일 쉽니다 -->
+        <div id="reviewPrompt" class="hidden rounded-lg border border-[#BFDBFE] bg-[#F5F9FF] p-2.5 shadow-sm relative">
+          <button type="button" id="btnReviewClose" aria-label="리뷰 안내 닫기"
+            class="absolute right-0 top-0 w-11 h-11 flex items-center justify-center text-[#6B7280] hover:text-[#131416] text-[15px] leading-none">✕</button>
+          <p class="text-[11.5px] font-bold text-[#131416] leading-snug pr-9">누빠, 도움이 되셨나요?</p>
+          <div class="flex items-center gap-0.5 pt-0.5 text-[13px] leading-none text-[#F59E0B]" aria-hidden="true">★★★★★</div>
+          <p class="text-[10.5px] leading-relaxed text-[#5D5F60] pt-1">별점 하나만 남겨주시면 다른 운전자들이 누빠를 찾는 데 큰 도움이 됩니다.</p>
+          <div class="flex items-center gap-1.5 pt-2">
+            <button type="button" id="btnReviewGo" class="flex-1 h-9 rounded-md bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-[11.5px] font-bold transition-all">별점 남기기</button>
+            <button type="button" id="btnReviewLater" class="px-3 h-9 rounded-md bg-white border border-[#E8EAEC] text-[11.5px] font-semibold text-[#5D5F60] hover:text-[#131416] transition-all">나중에</button>
+          </div>
+          <button type="button" id="btnReviewNever" class="mt-1 w-full py-1 text-[10px] font-medium text-[#8A8C8E] hover:text-[#5D5F60] transition-colors">다시 보지 않기</button>
+        </div>
+
         <div class="flex items-center justify-between text-[11px] font-semibold text-[#5D5F60] px-1">
           <span id="sortLabel">실시간 빠른 순서 정렬</span>
           <span id="statusLine">–</span>
@@ -378,16 +452,6 @@
         <p id="savedSummaryLine" class="hidden px-1 pb-1 text-[10.5px] font-semibold text-[#1E7B4F] leading-tight"></p>
         <div id="rows"></div>
 
-        <!-- 리뷰 유도 — 앱인토스에서 출발하기 3회 이상 쓴 유저에게 1회만 조용히 -->
-        <div id="reviewPrompt" class="hidden mt-1 rounded-lg border border-[#E8EAEC] bg-white p-2.5 shadow-sm">
-          <p class="text-[11.5px] font-semibold text-[#131416] leading-snug">누빠, 도움이 되셨나요?</p>
-          <p class="text-[10.5px] leading-relaxed text-[#5D5F60] pt-0.5">별점 하나만 남겨주시면 다른 운전자들이 누빠를 찾는 데 큰 도움이 됩니다.</p>
-          <div class="flex items-center gap-1.5 pt-2">
-            <button type="button" id="btnReviewGo" class="flex-1 h-8 rounded-md bg-[#131416] hover:bg-[#2C2E33] text-white text-[11px] font-bold transition-all">별점 남기기</button>
-            <button type="button" id="btnReviewLater" class="px-2.5 h-8 rounded-md bg-white border border-[#E8EAEC] text-[11px] font-semibold text-[#5D5F60] hover:text-[#131416] transition-all">나중에</button>
-          </div>
-        </div>
-
         <p class="api-note text-[10px] leading-relaxed text-[#8A8C8E] px-1 pt-1">
           카카오모빌리티 · SK TMAP · 네이버 Directions 5 실시간 호출
         </p>
@@ -395,11 +459,7 @@
 
       <!-- Action bar -->
       <div class="action-bar-row p-3 border-t border-[#E8EAEC] bg-white shrink-0">
-        <a id="btnPrimary" href="tmap://route?goalname=강남역&goalx=127.0280&goaly=37.4981" class="w-full h-11 rounded-lg bg-[#131416] hover:bg-[#2A2B2D] active:scale-[0.99] text-white font-semibold text-xs flex items-center justify-center gap-2 transition-all">
-          <span id="btnPrimaryText">가장 빠른 내비로 출발하기</span>
-          <svg class="w-3.5 h-3.5 text-[#1E7B4F]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-        </a>
-        <p class="app-info-links hidden sm:block pt-1.5 text-center text-[10px] leading-relaxed text-[#8A8C8E]">
+        <p class="app-info-links hidden sm:block text-center text-[10px] leading-relaxed text-[#8A8C8E]">
           <a href="./guide.html" class="hover:text-[#131416]">이용 가이드</a>
           <span class="px-1 text-[#CDCED1]">·</span>
           <a href="./faq.html" class="hover:text-[#131416]">자주 묻는 질문</a>
@@ -525,6 +585,32 @@
 
   /* 지도 위 3사 경로 색 — 좌측 리스트 점과 같은 색 */
   const ROUTE_COLORS = { tmap: '#ef4444', naver: '#16a34a', kakao: '#f59e0b' };
+
+  /* ============================================================
+     1위 내비 원터치 출발 — 앱 딥링크 + 웹 폴백
+     · 앱 스킴(tmap:// · nmap:// · kakaonavi://)은 그 앱이 깔렸을 때만 열린다.
+     · 앱이 없거나 데스크톱이면 같은 출발지·도착지로 웹 지도를 연신다(가짜 값 없음).
+     · 토스 미니앱 안에서는 toss-app.js 가 클릭을 먼저 잡아 SDK(Device.openURL)로 열거나
+       지원하지 않으면 도착지 이름 복사로 대신한다.
+     ============================================================ */
+  function navAppLink(k, o, d) {
+    const name = encodeURIComponent(d.name || '');
+    if (k === 'tmap') return `tmap://route?goalname=${name}&goalx=${d.lng}&goaly=${d.lat}`;
+    if (k === 'naver') return `nmap://route/car?dlat=${d.lat}&dlng=${d.lng}&dname=${name}&appname=nuba`;
+    return `kakaonavi://navigate?name=${name}&x=${d.lng}&y=${d.lat}`;
+  }
+
+  function navWebLink(o, d) {
+    return `https://www.google.com/maps/dir/?api=1&origin=${o.lat},${o.lng}&destination=${d.lat},${d.lng}&travelmode=driving`;
+  }
+
+  function isDesktopWeb() {
+    try { return !/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || ''); }
+    catch (e) { return false; }
+  }
+
+  let currentCta = null;        /* { key, app, web, destName } — 지금 CTA 가 가리키는 내비 */
+  let ctaFallbackTimer = null;
 
   const PRESETS = [
     { key: 'gangnam',  label: '강남역',      name: '서울 강남역 (2호선·신분당선)', lat: 37.4981, lng: 127.0280 },
@@ -761,22 +847,36 @@
     if (!wrap) return;
     wrap.innerHTML = '';
 
-    /* 집·회사 단골 경로 칩은 즐겨찾기보다 앞에 둔다 (같은 줄을 쓴다) */
+    /* ① 출근길·퇴근길 — 집·회사를 저장해 두면 탭 한 번으로 3사 비교 */
     wrap.appendChild(hcChipEl('home'));
     wrap.appendChild(hcChipEl('company'));
 
-    const add = document.createElement('button');
-    add.type = 'button';
-    add.id = 'btnFavAdd';
-    add.className = 'shrink-0 flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-semibold bg-white text-[#5D5F60] border border-dashed border-[#CDCED1] hover:text-[#131416] hover:border-[#131416] transition-all';
-    add.innerHTML = '<svg class="w-3 h-3 text-[#1E7B4F]" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l2.9 6.26 6.6.6-5 4.5 1.5 6.64L12 16.9 5.99 20l1.5-6.64-5-4.5 6.6-.6L12 2z"/></svg><span>즐겨찾기 추가</span>';
-    add.onclick = openFavPanel;
-    wrap.appendChild(add);
+    /* ② 저장한 빠른 길 — 지금 화면의 출발지·도착지를 이름 붙여 저장한 구간 */
+    quickRoutes.forEach(q => {
+      const chip = document.createElement('div');
+      chip.className = 'quick-chip shrink-0 flex items-center rounded-md bg-white border border-[#E8EAEC] hover:border-[#CDCED1] transition-colors';
 
-    if (!favorites.length) {
-      return;
-    }
+      const main = document.createElement('button');
+      main.type = 'button';
+      main.className = 'quick-chip-main flex items-center gap-1 pl-2 pr-1 py-1 text-xs font-semibold text-[#131416] whitespace-nowrap';
+      main.title = `${q.origin.name} → ${q.dest.name} — 누르면 3사 비교`;
+      main.innerHTML = `<span class="text-[11px] leading-none text-[#1B6C80]">⚡</span><span>${escapeHtml(q.alias)}</span>`;
+      main.onclick = () => applyQuickRoute(q);
 
+      const del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'quick-chip-del px-1.5 py-1 text-[11px] leading-none text-[#8A8C8E] hover:text-[#C4242A]';
+      del.title = `${q.alias} 저장 지우기`;
+      del.setAttribute('aria-label', `${q.alias} 저장 지우기`);
+      del.innerText = '×';
+      del.onclick = e => { e.stopPropagation(); removeQuickRoute(q.id); };
+
+      chip.appendChild(main);
+      chip.appendChild(del);
+      wrap.appendChild(chip);
+    });
+
+    /* ③ 자주 가는 곳 — 즐겨찾기한 장소 (누르면 도착지, 길게 누르면 출발지) */
     favorites.forEach(f => {
       const chip = document.createElement('div');
       chip.className = 'fav-chip shrink-0 flex items-center rounded-md bg-white border border-[#E8EAEC] hover:border-[#CDCED1] transition-colors';
@@ -799,6 +899,23 @@
       chip.appendChild(del);
       wrap.appendChild(chip);
     });
+
+    /* ④ 추가 버튼 — 즐겨찾기 장소 / 지금 이 길 */
+    const addFav = document.createElement('button');
+    addFav.type = 'button';
+    addFav.id = 'btnFavAdd';
+    addFav.className = 'shrink-0 flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-semibold bg-white text-[#5D5F60] border border-dashed border-[#CDCED1] hover:text-[#131416] hover:border-[#131416] transition-all';
+    addFav.innerHTML = '<svg class="w-3 h-3 text-[#1E7B4F]" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l2.9 6.26 6.6.6-5 4.5 1.5 6.64L12 16.9 5.99 20l1.5-6.64-5-4.5 6.6-.6L12 2z"/></svg><span>자주 가는 곳</span>';
+    addFav.onclick = openFavPanel;
+    wrap.appendChild(addFav);
+
+    const addQuick = document.createElement('button');
+    addQuick.type = 'button';
+    addQuick.id = 'btnQuickAdd';
+    addQuick.className = 'shrink-0 flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-semibold bg-white text-[#5D5F60] border border-dashed border-[#CDCED1] hover:text-[#131416] hover:border-[#131416] transition-all';
+    addQuick.innerHTML = '<span class="text-[11px] leading-none text-[#1B6C80]">⚡</span><span>이 길 저장</span>';
+    addQuick.onclick = openQuickPanel;
+    wrap.appendChild(addQuick);
   }
 
   /* 한 번 누르면 도착지, 0.5초 이상 누르면 출발지 */
@@ -842,6 +959,104 @@
     if (target) toast(`'${target.alias}' 즐겨찾기를 지웠어요`);
   }
 
+  /* ---------- 저장한 빠른 길 — 출발지·도착지 한 쌍 (localStorage: this device only) ---------- */
+  const QUICK_KEY = 'nuba_quick_routes_v1';
+  const QUICK_MAX = 4;
+  let quickRoutes = loadQuickRoutes();
+
+  function loadQuickRoutes() {
+    try {
+      const arr = JSON.parse(localStorage.getItem(QUICK_KEY) || '[]');
+      if (!Array.isArray(arr)) return [];
+      return arr.filter(q => q && typeof q.alias === 'string' &&
+        q.origin && isFinite(q.origin.lat) && isFinite(q.origin.lng) && typeof q.origin.name === 'string' &&
+        q.dest && isFinite(q.dest.lat) && isFinite(q.dest.lng) && typeof q.dest.name === 'string')
+        .slice(0, QUICK_MAX);
+    } catch (e) { return []; }
+  }
+
+  function persistQuickRoutes() {
+    try { localStorage.setItem(QUICK_KEY, JSON.stringify(quickRoutes)); return true; }
+    catch (e) { toast('이 브라우저에서는 빠른 길을 저장할 수 없습니다.'); return false; }
+  }
+
+  /* 칩을 누르면 저장한 출발지·도착지로 곷바로 3사 비교 */
+  function applyQuickRoute(q) {
+    state.origin = { lat: q.origin.lat, lng: q.origin.lng, name: q.origin.name };
+    state.dest = { lat: q.dest.lat, lng: q.dest.lng, name: q.dest.name };
+    document.getElementById('inputOrigin').value = q.origin.name;
+    document.getElementById('inputDest').value = q.dest.name;
+    hidePoiDropdown();
+    closeFavPanel();
+    closeHcPanel();
+    closeQuickPanel();
+    toast(`⚡ ${q.alias} · 3사 비교`);
+    executeRouteSearch();
+  }
+
+  function removeQuickRoute(id) {
+    const target = quickRoutes.find(q => q.id === id);
+    quickRoutes = quickRoutes.filter(q => q.id !== id);
+    if (!persistQuickRoutes()) return;
+    renderFavChips();
+    if (target) toast(`'${target.alias}' 저장을 지웠어요`);
+  }
+
+  function openQuickPanel() {
+    const originText = currentPlace('origin'), destText = currentPlace('dest');
+    if (!originText || !destText) { toast('출발지와 도착지를 먼저 정해 주세요.'); return; }
+    if (quickRoutes.length >= QUICK_MAX) { toast(`저장한 빠른 길은 ${QUICK_MAX}개까지예요.`); return; }
+    hidePoiDropdown();
+    closeFavPanel();
+    closeHcPanel();
+    document.getElementById('quickRoutePreview').innerText =
+      `${favShortName(originText)} → ${favShortName(destText)}`;
+    const input = document.getElementById('quickAlias');
+    input.value = favShortName(destText);
+    document.getElementById('quickPanel').classList.remove('hidden');
+  }
+
+  function closeQuickPanel() {
+    const p = document.getElementById('quickPanel');
+    if (p) p.classList.add('hidden');
+  }
+
+  async function commitQuickRoute() {
+    const originText = currentPlace('origin'), destText = currentPlace('dest');
+    if (!originText || !destText) { toast('출발지와 도착지를 먼저 정해 주세요.'); return; }
+    const input = document.getElementById('quickAlias');
+    const alias = ((input.value || '').trim() || favShortName(destText)).slice(0, 10);
+    const btn = document.getElementById('btnQuickSave');
+    const original = btn.innerText;
+    btn.disabled = true; btn.classList.add('opacity-60'); btn.innerText = '저장 중…';
+    try {
+      /* 출발지·도착지 모두 좌표를 확정한다(입력값이 이미 확정된 장소면 POI 호출 없음) */
+      const o = await resolveFavoritePlace('origin', originText);
+      const d = await resolveFavoritePlace('dest', destText);
+      if (!o || !d) { toast('위치를 찾을 수 없습니다. 장소를 검색해 목록에서 선택해 주세요.'); return; }
+      state.origin = { lat: o.lat, lng: o.lng, name: o.name };
+      state.dest = { lat: d.lat, lng: d.lng, name: d.name };
+      document.getElementById('inputOrigin').value = o.name;
+      document.getElementById('inputDest').value = d.name;
+      const dup = quickRoutes.find(q => Math.abs(q.origin.lat - o.lat) < 0.0002 && Math.abs(q.origin.lng - o.lng) < 0.0002 &&
+        Math.abs(q.dest.lat - d.lat) < 0.0002 && Math.abs(q.dest.lng - d.lng) < 0.0002);
+      if (dup) quickRoutes = quickRoutes.filter(q => q !== dup);
+      quickRoutes.unshift({
+        id: 'qk_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
+        alias,
+        origin: { name: o.name, lat: o.lat, lng: o.lng },
+        dest: { name: d.name, lat: d.lat, lng: d.lng }
+      });
+      quickRoutes = quickRoutes.slice(0, QUICK_MAX);
+      if (!persistQuickRoutes()) return;
+      closeQuickPanel();
+      renderFavChips();
+      toast(`⚡ '${alias}' 저장했어요 — 누르면 바로 3사 비교`);
+    } finally {
+      btn.disabled = false; btn.classList.remove('opacity-60'); btn.innerText = original;
+    }
+  }
+
   function currentPlace(role) {
     const inp = document.getElementById(role === 'origin' ? 'inputOrigin' : 'inputDest');
     return (inp.value || '').trim();
@@ -853,6 +1068,8 @@
     if (favorites.length >= FAV_MAX) { toast(`즐겨찾기는 ${FAV_MAX}개까지 저장할 수 있어요.`); return; }
     favTarget = dest ? 'dest' : 'origin';
     hidePoiDropdown();
+    closeQuickPanel();
+    closeHcPanel();
     renderFavSourceBtns();
     document.getElementById('favAlias').value = favShortName(currentPlace(favTarget));
     document.getElementById('favPanel').classList.remove('hidden');
@@ -930,8 +1147,8 @@
   /* ---------- 집 / 회사 단골 경로 (localStorage: this device only) ---------- */
   const HC_KEY = 'nuba_home_company_v1';
   const HC_META = {
-    home:    { icon: '🏠', label: '집',   panel: '🏠 집 위치 저장' },
-    company: { icon: '🏢', label: '회사', panel: '🏢 회사 위치 저장' }
+    home:    { icon: '🏠', label: '집',   route: '출근길', one: '집',   panel: '🏠 집 위치 저장' },
+    company: { icon: '🏢', label: '회사', route: '퇴근길', one: '회사', panel: '🏢 회사 위치 저장' }
   };
   let hc = loadHc();
   let hcTarget = 'home';
@@ -956,26 +1173,25 @@
     catch (e) { toast('이 브라우저에서는 집·회사를 저장할 수 없습니다.'); return false; }
   }
 
-  /* 칩: 🏠 집 · 🏢 회사 — 누르면 출퇴근 비교, 길게 누르면 위치 다시 설정 */
+  /* 칩: 🏠 출근길 · 🏢 퇴근길 — 누르면 출퇴근 비교, 길게 누르면 위치 다시 설정 */
   function hcChipEl(kind) {
     const meta = HC_META[kind];
     const place = hc[kind];
     const otherKind = kind === 'home' ? 'company' : 'home';
     const other = hc[otherKind];
+    const label = place ? (other ? meta.route : meta.one) : `${meta.route} 설정`;
     const b = document.createElement('button');
     b.type = 'button';
     b.dataset.hc = kind;
-    b.className = 'shrink-0 flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-semibold transition-all ' +
+    b.className = 'quick-chip shrink-0 flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-semibold transition-all ' +
       (place
         ? 'bg-white text-[#131416] border border-[#E8EAEC] hover:border-[#CDCED1]'
         : 'bg-white text-[#5D5F60] border border-dashed border-[#CDCED1] hover:text-[#131416] hover:border-[#131416]');
-    b.innerHTML = `<span class="text-[12px] leading-none">${meta.icon}</span><span>${meta.label}</span>` +
-      (place
-        ? (other ? '<span class="text-[9px] font-bold text-[#1E7B4F] leading-none">↔</span>' : '')
-        : '<span class="text-[9px] font-bold text-[#8A8C8E] leading-none">설정</span>');
+    b.innerHTML = `<span class="text-[12px] leading-none">${meta.icon}</span><span>${label}</span>` +
+      (place && other ? '<span class="text-[9px] font-bold text-[#1E7B4F] leading-none">↔</span>' : '');
     b.title = place
       ? `${place.name} — ${other ? (kind === 'home' ? '집→회사' : '회사→집') + ' 바로 비교' : '여기서 출발 바로 비교'}, 길게 누르면 다시 설정`
-      : `${meta.label} 위치를 한 번만 저장해 두면 탭 한 번으로 출퇴근 비교`;
+      : `${meta.label} 위치를 한 번만 저장해 두면 탭 한 번으로 ${meta.route} 비교`;
     bindHcPress(b, kind);
     return b;
   }
@@ -1020,6 +1236,7 @@
     hcTarget = kind;
     hidePoiDropdown();
     closeFavPanel();
+    closeQuickPanel();
     hcSource = currentPlace('dest') ? 'dest' : (currentPlace('origin') ? 'origin' : 'dest');
     document.getElementById('hcPanelTitle').innerText = HC_META[kind].panel;
     document.getElementById('btnHcClear').classList.toggle('hidden', !hc[kind]);
@@ -1095,9 +1312,8 @@
 
   /* ---------- 이번 달 아낀 시간·톨비 (localStorage: this device only) ---------- */
   const SAVINGS_KEY = 'nuba_month_savings_v1';
-  const DEPART_KEY = 'nuba_depart_count_v1';
-  const REVIEW_KEY = 'nuba_review_prompted_v1';
-  let departMemory = 0;
+  const COMPARE_KEY = 'nuba_compare_count_v1';
+  const REVIEW_STATE_KEY = 'nuba_review_state_v1';
 
   function monthStamp() {
     const d = new Date();
@@ -1157,21 +1373,35 @@
     persistMonthSavings();
     renderSavingsLine();
     state.savingsCounted = true;
-    bumpDepartCount();
   }
 
-  function bumpDepartCount() {
-    let n = departMemory;
-    try { n = parseInt(localStorage.getItem(DEPART_KEY) || '0', 10) || 0; } catch (e) { /* 메모리 카운트로 계속 */ }
-    n += 1;
-    departMemory = n;
-    try { localStorage.setItem(DEPART_KEY, String(n)); } catch (e) { /* 저장 실패해도 이번 판단은 이어간다 */ }
-    maybeShowReviewPrompt(n);
+  /* ---------- 리뷰·별점 유도 (토스 미니앱 우선 · 비교 3회 이상 · 쉬운 닫기) ----------
+     · 비교(직접 조회) 횟수를 기기에 쌓고, 3회째부터 카드를 한 번 띄운다.
+     · [별점 남기기] → 토스 리뷰 요청(SDK Review.request) · [나중에/✕] → 7일 쉼
+     · [다시 보지 않기] → 영구히 닫는다. 웹에는 별점을 남길 곳이 없어 띄우지 않는다. */
+  let compareCount = loadCompareCount();
+
+  function loadCompareCount() {
+    try {
+      const n = parseInt(localStorage.getItem(COMPARE_KEY) || '0', 10);
+      return Number.isFinite(n) && n > 0 ? Math.min(n, 999) : 0;
+    } catch (e) { return 0; }
   }
 
-  /* ---------- 리뷰 유도 (앱인토스 전용 · 3회 이상 출발한 유저에게 1회만) ---------- */
-  function reviewPromptDone() {
-    try { return localStorage.getItem(REVIEW_KEY) === '1'; } catch (e) { return false; }
+  function bumpCompareCount() {
+    compareCount += 1;
+    try { localStorage.setItem(COMPARE_KEY, String(compareCount)); } catch (e) { /* 세지 못해도 비교는 계속 */ }
+    maybeShowReviewPrompt();
+  }
+
+  function reviewState() {
+    try { return JSON.parse(localStorage.getItem(REVIEW_STATE_KEY) || '{}') || {}; }
+    catch (e) { return {}; }
+  }
+
+  function setReviewState(patch) {
+    const next = Object.assign(reviewState(), patch);
+    try { localStorage.setItem(REVIEW_STATE_KEY, JSON.stringify(next)); } catch (e) { /* 닫힘 상태를 못 남겨도 카드만 닫는다 */ }
   }
 
   function hideReviewPrompt() {
@@ -1179,32 +1409,41 @@
     if (el) el.classList.add('hidden');
   }
 
-  function maybeShowReviewPrompt(count) {
-    if (!IS_TOSS_MINI || reviewPromptDone()) return;
+  function maybeShowReviewPrompt() {
+    if (!IS_TOSS_MINI) return;                 /* 웹에는 별점을 남길 곳이 없다 — 토스 미니앱 우선 */
+    const st = reviewState();
+    if (st.done) return;
+    if (st.snoozeUntil && Date.now() < st.snoozeUntil) return;
+    if (compareCount < 3) return;
     const bridge = window.NUBA_TOSS || {};
-    if (!bridge.reviewSupported) return;      /* SDK 리뷰 요청을 지원하지 않는 토스 버전이면 조용히 넘어간다 */
-    if (count < 3) return;
+    if (!bridge.reviewSupported) return;       /* 리뷰 요청을 지원하지 않는 토스 버전이면 조용히 넘어간다 */
     const el = document.getElementById('reviewPrompt');
-    if (!el) return;
+    if (!el || !el.classList.contains('hidden')) return;
     el.classList.remove('hidden');
-    /* 결과 목록 맨 아래에 생기므로, 누른 직후 바로 보이게 최소한만 스크롤한다 */
+    /* 결과 목록 맨 위에 생기므로, 목록이 내려가 있으면 보이는 자리까지만 올린다 */
     requestAnimationFrame(() => {
       try { el.scrollIntoView({ block: 'nearest' }); } catch (e) { /* 스크롤 실패는 안내를 막지 않는다 */ }
     });
-    try { localStorage.setItem(REVIEW_KEY, '1'); } catch (e) { /* 한 번 더 보일 수는 있음 */ }
+    setReviewState({ shown: (st.shown || 0) + 1, lastShownAt: Date.now() });
   }
 
   function bindReviewButtons() {
     const go = document.getElementById('btnReviewGo');
     const later = document.getElementById('btnReviewLater');
+    const close = document.getElementById('btnReviewClose');
+    const never = document.getElementById('btnReviewNever');
+    const snooze = () => { hideReviewPrompt(); setReviewState({ snoozeUntil: Date.now() + 7 * 24 * 60 * 60 * 1000 }); };
     if (go) go.onclick = () => {
       hideReviewPrompt();
+      setReviewState({ done: true, doneAt: Date.now() });
       try {
         const req = window.NUBA_TOSS && window.NUBA_TOSS.requestReview;
         if (typeof req === 'function') req();
       } catch (e) { /* 리뷰 요청 실패가 앱 사용을 막지 않는다 */ }
     };
-    if (later) later.onclick = hideReviewPrompt;
+    if (later) later.onclick = snooze;
+    if (close) close.onclick = snooze;
+    if (never) never.onclick = () => { hideReviewPrompt(); setReviewState({ done: true, doneAt: Date.now(), never: true }); };
   }
 
   /* ---------- map ---------- */
@@ -1435,6 +1674,11 @@
     const btn = document.getElementById('btnPrimary');
     btn.href = '#';
     document.getElementById('btnPrimaryText').innerText = '가장 빠른 내비로 출발하기';
+    currentCta = null;
+    const winCta = document.getElementById('winCta');
+    if (winCta) winCta.classList.add('hidden');
+    const fallback = document.getElementById('btnWinFallback');
+    if (fallback) fallback.classList.add('hidden');
     document.getElementById('mapRouteName').innerText = '실시간 경로';
   }
 
@@ -1669,10 +1913,128 @@
   }
 
   /* ---------- render ---------- */
-  function arriveTime(min) {
-    const now = new Date(); now.setMinutes(now.getMinutes() + min);
+  function arriveTime(min, offsetMin) {
+    const now = new Date(); now.setMinutes(now.getMinutes() + min + (offsetMin || 0));
     return `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')} 도착`;
   }
+
+  /* ---------- 지금 출발 / 30분 뒤 ----------
+     3사 길찾기 API 는 모두 '지금 출발' 실시간 값만 돌려준다(출발 시각을 넣는 미래 예측 파라미터 없음).
+     그래서 30분 뒤 모드는 숫자를 지어내지 않고, 지금 실측 소요시간에 출발 지연 30분만 더해
+     도착 시각을 보여준다(화면에 그 기준을 그대로 적는다). */
+  let departOffset = 0;
+
+  function setDepartOffset(minutes) {
+    departOffset = minutes === 30 ? 30 : 0;
+    const on = departOffset > 0;
+    const segNow = document.getElementById('segNow');
+    const segLater = document.getElementById('segLater');
+    if (segNow) {
+      segNow.className = 'seg-btn px-2 rounded text-[10.5px] transition-all ' +
+        (on ? 'font-medium text-[#5D5F60]' : 'font-bold bg-white text-[#131416] shadow-sm');
+      segNow.setAttribute('aria-pressed', on ? 'false' : 'true');
+    }
+    if (segLater) {
+      segLater.className = 'seg-btn px-2 rounded text-[10.5px] transition-all ' +
+        (on ? 'font-bold bg-white text-[#131416] shadow-sm' : 'font-medium text-[#5D5F60]');
+      segLater.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    const note = document.getElementById('timeNote');
+    if (note) note.classList.toggle('hidden', !on);
+    updateTimeViews();
+  }
+
+  /* KPI·CTA 문구를 지금 선택된 내비·출발 시각 기준으로 다시 쓼다 */
+  function updateTimeViews() {
+    const res = state.results;
+    if (!res) return;
+    const k = state.activeNavi;
+    const r = res[k];
+    if (!r || !r.ok) return;
+    const ranked = Object.keys(NAVIS).filter(x => res[x] && res[x].ok).sort((a, b) => res[a].minutes - res[b].minutes);
+    const fastest = ranked[0];
+    const isFastest = k === fastest;
+
+    document.getElementById('activeNaviLabel').innerText =
+      departOffset > 0 ? `${NAVIS[k].name} · ${departOffset}분 뒤 출발` : `${NAVIS[k].name} ${isFastest ? '실시간 최속' : '경로'}`;
+    document.getElementById('activeArriveTime').innerText = arriveTime(r.minutes, departOffset);
+    document.getElementById('kpiDuration').innerText = r.minutes;
+    document.getElementById('kpiDistance').innerText = `${r.km.toFixed(1)} km`;
+    document.getElementById('kpiToll').innerText = `통행료 ${r.toll.toLocaleString()}원`;
+    document.getElementById('kpiRouteNote').innerText = r.note;
+
+    const badge = document.getElementById('kpiDiffBadge');
+    if (badge) {
+      if (isFastest) { badge.innerText = '최속 1위'; badge.className = 'text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#DCFAE5] text-[#04250E] whitespace-nowrap shrink-0'; }
+      else {
+        badge.innerText = `+${r.minutes - res[fastest].minutes}분`;
+        badge.className = 'text-[10px] font-medium px-1.5 py-0.5 rounded bg-[#F4F6F8] text-[#5D5F60] whitespace-nowrap shrink-0';
+      }
+    }
+
+    const meta = document.getElementById('winCtaMeta');
+    if (meta) {
+      const rank = ranked.indexOf(k) + 1;
+      meta.innerText = `${rank}위 · ${r.minutes}분 · 통행료 ${r.toll.toLocaleString()}원`;
+    }
+  }
+
+  /* ---------- 1위 원터치 CTA — 내비·목적지를 그대로 넘긴다 ---------- */
+  function applyPrimaryCta(k) {
+    const d = state.dest, o = state.origin;
+    const cta = document.getElementById('btnPrimary');
+    const text = document.getElementById('btnPrimaryText');
+    if (!cta || !d) return;
+    currentCta = { key: k, app: navAppLink(k, o, d), web: navWebLink(o, d), destName: d.name };
+    cta.dataset.destName = d.name;
+
+    if (IS_TOSS_MINI) {
+      /* 토스 웹뷰 — toss-app.js 가 클릭을 먼저 잡아 SDK(Device.openURL) 또는 도착지 복사 */
+      cta.setAttribute('href', currentCta.app);
+      cta.dataset.tossCta = 'external';
+      cta.removeAttribute('target');
+      cta.removeAttribute('rel');
+      text.innerText = NAVIS[k].cta;
+    } else if (isDesktopWeb()) {
+      /* 데스크톱 — 앱 스킴은 열리지 않으므로 같은 출발지·도착지의 웹 지도를 연다 */
+      cta.setAttribute('href', currentCta.web);
+      cta.setAttribute('target', '_blank');
+      cta.setAttribute('rel', 'noopener');
+      text.innerText = `${NAVIS[k].name} 길안내 열기`;
+    } else {
+      cta.setAttribute('href', currentCta.app);
+      cta.removeAttribute('target');
+      cta.removeAttribute('rel');
+      text.innerText = NAVIS[k].cta;
+    }
+
+    const fallback = document.getElementById('btnWinFallback');
+    if (fallback) fallback.classList.add('hidden');
+    const box = document.getElementById('winCta');
+    if (box) box.classList.remove('hidden');
+  }
+
+  /* 앱이 깔려 있지 않으면 스킴이 아무 일도 하지 않는다 → 잠시 뒤 웹 지도 안내를 띄운다 */
+  function onPrimaryCtaClick() {
+    if (IS_TOSS_MINI || !currentCta || isDesktopWeb()) return;
+    clearTimeout(ctaFallbackTimer);
+    ctaFallbackTimer = setTimeout(() => {
+      if (document.visibilityState === 'visible') showCtaFallback();
+    }, 1400);
+  }
+
+  function showCtaFallback() {
+    const btn = document.getElementById('btnWinFallback');
+    if (!btn || !currentCta) return;
+    btn.classList.remove('hidden');
+    btn.onclick = () => window.open(currentCta.web, '_blank', 'noopener');
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden' && ctaFallbackTimer) {
+      clearTimeout(ctaFallbackTimer); ctaFallbackTimer = null;
+    }
+  });
 
   function renderPresetChips(activeKey) {
     const wrap = document.getElementById('presetChips');
@@ -1742,7 +2104,18 @@
       box.appendChild(el);
     });
 
-    document.getElementById('sortLabel').innerText = fastest ? `실시간 빠른 순서 · ${NAVIS[fastest].name} 1위` : '실시간 결과 없음';
+    if (fastest) {
+      const rivals = order.filter(k => k !== fastest && res[k] && res[k].ok);
+      const second = rivals[0];
+      const gap = second ? res[second].minutes - res[fastest].minutes : 0;
+      document.getElementById('sortLabel').innerText = !second
+        ? `${NAVIS[fastest].name} 1위`
+        : (gap > 0
+            ? `${NAVIS[fastest].name} 1위 · ${NAVIS[second].name}보다 ${gap}분 빠름`
+            : `${NAVIS[fastest].name}·${NAVIS[second].name} 동일 시간`);
+    } else {
+      document.getElementById('sortLabel').innerText = '실시간 결과 없음';
+    }
   }
 
   function pickNavi(k) {
@@ -1754,32 +2127,10 @@
     if (el) el.classList.add('active');
 
     const r = res[k];
-    const fastest = Object.keys(NAVIS).filter(x => res[x] && res[x].ok).sort((a, b) => res[a].minutes - res[b].minutes)[0];
-    const isFastest = k === fastest;
-
-    document.getElementById('activeNaviLabel').innerText = `${NAVIS[k].name} ${isFastest ? '실시간 최속' : '경로'}`;
-    document.getElementById('activeArriveTime').innerText = arriveTime(r.minutes);
-    document.getElementById('kpiDuration').innerText = r.minutes;
-    document.getElementById('kpiDistance').innerText = `${r.km.toFixed(1)} km`;
-    document.getElementById('kpiToll').innerText = `통행료 ${r.toll.toLocaleString()}원`;
-    document.getElementById('kpiRouteNote').innerText = r.note;
-
-    const badge = document.getElementById('kpiDiffBadge');
-    if (isFastest) { badge.innerText = '최속 1위'; badge.className = 'text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#DCFAE5] text-[#04250E] whitespace-nowrap shrink-0'; }
-    else {
-      const f = res[fastest];
-      badge.innerText = `+${r.minutes - f.minutes}분`; badge.className = 'text-[10px] font-medium px-1.5 py-0.5 rounded bg-[#F4F6F8] text-[#5D5F60] whitespace-nowrap shrink-0';
-    }
+    updateTimeViews();
+    applyPrimaryCta(k);
 
     const d = state.dest;
-    const q = encodeURIComponent(d.name);
-    const schemes = {
-      tmap: `tmap://route?goalname=${q}&goalx=${d.lng}&goaly=${d.lat}`,
-      naver: `nmap://route/car?dlat=${d.lat}&dlng=${d.lng}&dname=${q}`,
-      kakao: `kakaonavi://navigate?name=${q}&x=${d.lng}&y=${d.lat}`
-    };
-    document.getElementById('btnPrimary').href = schemes[k];
-    document.getElementById('btnPrimaryText').innerText = NAVIS[k].cta;
     document.getElementById('mapRouteName').innerText = `${NAVIS[k].name} 경로 (${r.minutes}분)`;
 
     renderMap(k, d.name);
@@ -1850,6 +2201,8 @@
       document.getElementById('statusLine').innerText = `3사 동시 호출 ${total}s`;
       setLive(okCount === 3, okCount === 3 ? '실시간 3/3' : `실시간 ${okCount}/3`);
       if (!IS_TOSS_MINI && !isAuto) recordFreeSearch();
+      /* 리뷰·별점 유도 판단용 — 직접 비교한 횟수(첫 화면 자동 조회는 제외) */
+      if (!isAuto) bumpCompareCount();
     } catch (e) {
       console.error(e);
       document.getElementById('statusLine').innerText = '오류';
@@ -1900,7 +2253,10 @@
     originInputEl.addEventListener('input', () => { originTouched = true; });
   }
   const primaryCtaEl = document.getElementById('btnPrimary');
-  if (primaryCtaEl) primaryCtaEl.addEventListener('click', onDeparture, { capture: true });
+  if (primaryCtaEl) {
+    primaryCtaEl.addEventListener('click', onPrimaryCtaClick);
+    primaryCtaEl.addEventListener('click', onDeparture, { capture: true });
+  }
   // 오늘 웹 무료 비교를 이미 다 쓴 방문자는 첫 화면부터 API 를 부르지 않고 토스 앱으로 안내
   if (!IS_TOSS_MINI && freeLeft() <= 0) {
     const kpiRow = document.querySelector('.kpi-metric-row');
