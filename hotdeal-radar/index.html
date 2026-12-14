@@ -409,6 +409,8 @@ img{display:block;max-width:100%}
   .sel select{height:36px;font-size:12.5px;max-width:150px}
   .grid{grid-template-columns:1fr;gap:24px}
   .cover{aspect-ratio:16/10}
+  /* 경품·응모전 표지는 포스터(4:3 썸네일)라 4:3 그대로 둬야 글자가 잘리지 않는다 */
+  .grid.is-ev .cover{aspect-ratio:4/3}
   .title{font-size:15.5px;min-height:0}
   .price{font-size:16.5px}
   .more{width:100%;max-width:340px}
@@ -1089,6 +1091,7 @@ img{display:block;max-width:100%}
       '<article class="card ev' + (done ? ' is-entered' : '') + '" data-uid="' + esc(e.uid) + '">' +
         '<a class="card-main" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' +
           '<div class="cover">' +
+            (e.img ? '<img class="cover-img" src="' + esc(e.img) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">' : '') +
             '<div class="art" style="--c1:' + artwork.c1 + ';--c2:' + artwork.c2 + '">' +
               '<span class="art-emoji">' + eventEmoji(e.category) + '</span>' +
             '</div>' +
@@ -1136,6 +1139,7 @@ img{display:block;max-width:100%}
       '<article class="card ct' + (done ? ' is-entered' : '') + '" data-uid="' + esc(c.uid) + '">' +
         '<a class="card-main" href="' + esc(c.url) + '" target="_blank" rel="noopener noreferrer">' +
           '<div class="cover">' +
+            (c.img ? '<img class="cover-img" src="' + esc(c.img) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">' : '') +
             '<div class="art" style="--c1:' + kind.c1 + ';--c2:' + kind.c2 + '">' +
               '<span class="art-emoji">' + kind.emoji + '</span>' +
             '</div>' +
@@ -1323,6 +1327,7 @@ img{display:block;max-width:100%}
     var shown = list.slice(0, state.page * PAGE);
     var renderOne = state.mode === 'event' ? eventHTML : (state.mode === 'contest' ? contestHTML : cardHTML);
     grid.classList.toggle('is-ct', state.mode === 'contest');
+    grid.classList.toggle('is-ev', state.mode === 'event');
     grid.innerHTML = shown.length ? shown.map(renderOne).join('') : emptyHTML();
     moreWrap.style.display = list.length > shown.length ? 'flex' : 'none';
     moreBtn.textContent = '더 보기 (' + won(shown.length) + '/' + won(list.length) + ')';
