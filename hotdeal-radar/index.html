@@ -628,6 +628,7 @@ img{display:block;max-width:100%}
       sourceLabel: e.sourceLabel || e.source || '',
       url: e.url || '',
       applyUrl: e.applyUrl || e.url || '',
+      img: e.img || '',
       easy: !!e.easy,
       status: e.status || 'active'
     };
@@ -659,6 +660,7 @@ img{display:block;max-width:100%}
       dday: ddayFrom(c.deadline || c.endDate),
       sourceLabel: c.sourceLabel || '공모전',
       url: c.url || c.link || '',
+      img: c.img || '',
       submit: c.submit || ''
     };
   }
