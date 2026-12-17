@@ -1,0 +1,44 @@
+{
+  "_note": "늘봄상회 자사 상품 딜. 외부 수집기가 hotdeals.json을 덮어써도 scripts/hotdeal_merge_ours.py를 다시 돌리면 이 항목들이 최상단에 복원된다. 수정할 때는 여기만 고친다.",
+  "updated_at": "2026-12-17T14:35:00",
+  "deals": [
+    {
+      "uid": "ours:toss:879341285",
+      "s": "ours",
+      "sl": "늘봄상회",
+      "title": "26년산 제주 노지 황금향 5kg (박스 포함 실중량 4.5kg 내외)",
+      "mall": "토스쇼핑",
+      "price": 15900,
+      "priceRaw": "15,900원",
+      "img": "https://kdg28447520.github.io/calc-hub-test/hotdeal-radar/img/ours/toss_goldhyang_5kg.webp",
+      "ship": "무료배송",
+      "cat": "food",
+      "url": "https://service.toss.im/shopping/p/879341285",
+      "at": "2026-12-17T14:35:00",
+      "tk": 1,
+      "v": 0,
+      "r": 0,
+      "c": 0,
+      "also": "늘봄상회 직접 판매"
+    },
+    {
+      "uid": "ours:coupang:9852560630",
+      "s": "ours",
+      "sl": "늘봄상회",
+      "title": "26년산 엔비사과 5kg 가정용 사과 랜덤과 산지직송",
+      "mall": "쿠팡",
+      "price": 22900,
+      "priceRaw": "22,900원",
+      "img": "https://kdg28447520.github.io/calc-hub-test/hotdeal-radar/img/ours/coupang_envy_apple_5kg.webp",
+      "ship": "무료배송",
+      "cat": "food",
+      "url": "https://www.coupang.com/vp/products/9852560630?itemId=29511669158&vendorItemId=96370862739",
+      "at": "2026-12-17T14:35:00",
+      "tk": 1,
+      "v": 0,
+      "r": 0,
+      "c": 0,
+      "also": "늘봄상회 직접 판매"
+    }
+  ]
+}
