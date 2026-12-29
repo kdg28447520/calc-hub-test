@@ -173,8 +173,7 @@
       "requiresAuth": false,
       "requiresSns": false,
       "autoLevel": "assist_only",
-      "url": "https://www.eventhouse.kr/site/index.php?fnum=321573",
-      "applyUrl": "https://www.eventhouse.kr/sites/fgo.php?fnum=321573-bfc53521&go=2"
+      "url": "https://www.eventhouse.kr/site/index.php?fnum=321573"
     },
     {
       "uid": "eventhouse:322200",
@@ -192,8 +191,7 @@
       "requiresAuth": false,
       "requiresSns": false,
       "autoLevel": "assist_only",
-      "url": "https://www.eventhouse.kr/site/index.php?fnum=322200",
-      "applyUrl": "https://www.eventhouse.kr/sites/fgo.php?fnum=322200-4dadbc55&go=2"
+      "url": "https://www.eventhouse.kr/site/index.php?fnum=322200"
     },
     {
       "uid": "eventskr:395",
@@ -249,8 +247,7 @@
       "requiresAuth": false,
       "requiresSns": false,
       "autoLevel": "assist_only",
-      "url": "https://www.eventhouse.kr/site/index.php?fnum=322273",
-      "applyUrl": "https://www.eventhouse.kr/sites/fgo.php?fnum=322273-a29ff520&go=2"
+      "url": "https://www.eventhouse.kr/site/index.php?fnum=322273"
     },
     {
       "uid": "eventhouse:321754",
@@ -269,8 +266,7 @@
       "requiresAuth": false,
       "requiresSns": true,
       "autoLevel": "manual_auth",
-      "url": "https://www.eventhouse.kr/site/index.php?fnum=321754",
-      "applyUrl": "https://www.eventhouse.kr/sites/fgo.php?fnum=321754-027e39f2&go=2"
+      "url": "https://www.eventhouse.kr/site/index.php?fnum=321754"
     },
     {
       "uid": "eventhouse:321908",
@@ -289,8 +285,7 @@
       "requiresAuth": false,
       "requiresSns": true,
       "autoLevel": "manual_auth",
-      "url": "https://www.eventhouse.kr/site/index.php?fnum=321908",
-      "applyUrl": "https://www.eventhouse.kr/sites/fgo.php?fnum=321908-a5a51d05&go=2"
+      "url": "https://www.eventhouse.kr/site/index.php?fnum=321908"
     },
     {
       "uid": "eventhouse:321638",
@@ -309,8 +304,7 @@
       "requiresAuth": false,
       "requiresSns": true,
       "autoLevel": "manual_auth",
-      "url": "https://www.eventhouse.kr/site/index.php?fnum=321638",
-      "applyUrl": "https://www.eventhouse.kr/sites/fgo.php?fnum=321638-e247ac6e&go=2"
+      "url": "https://www.eventhouse.kr/site/index.php?fnum=321638"
     },
     {
       "uid": "benefitmadang:kbam-rise-us-etf-buy-proof",
@@ -367,8 +361,7 @@
       "requiresAuth": false,
       "requiresSns": false,
       "autoLevel": "assist_only",
-      "url": "https://www.eventhouse.kr/site/index.php?fnum=322167",
-      "applyUrl": "https://www.eventhouse.kr/sites/fgo.php?fnum=322167-0573a5fc&go=2"
+      "url": "https://www.eventhouse.kr/site/index.php?fnum=322167"
     },
     {
       "uid": "benefitmadang:skt-galaxy-merry-tmas-2026",
@@ -422,8 +415,7 @@
       "requiresAuth": false,
       "requiresSns": true,
       "autoLevel": "manual_auth",
-      "url": "https://www.eventhouse.kr/site/index.php?fnum=321777",
-      "applyUrl": "https://www.eventhouse.kr/sites/fgo.php?fnum=321777-4cb68d2b&go=2"
+      "url": "https://www.eventhouse.kr/site/index.php?fnum=321777"
     },
     {
       "uid": "eventskr:180",
@@ -518,8 +510,7 @@
       "requiresAuth": false,
       "requiresSns": true,
       "autoLevel": "manual_auth",
-      "url": "https://www.eventhouse.kr/site/index.php?fnum=321648",
-      "applyUrl": "https://www.eventhouse.kr/sites/fgo.php?fnum=321648-8599300f&go=2"
+      "url": "https://www.eventhouse.kr/site/index.php?fnum=321648"
     },
     {
       "uid": "eventhouse:322097",
@@ -538,8 +529,7 @@
       "requiresAuth": false,
       "requiresSns": true,
       "autoLevel": "manual_auth",
-      "url": "https://www.eventhouse.kr/site/index.php?fnum=322097",
-      "applyUrl": "https://www.eventhouse.kr/sites/fgo.php?fnum=322097-eefc33e1&go=2"
+      "url": "https://www.eventhouse.kr/site/index.php?fnum=322097"
     },
     {
       "uid": "eventhouse:322283",
@@ -558,8 +548,7 @@
       "requiresAuth": false,
       "requiresSns": false,
       "autoLevel": "assist_only",
-      "url": "https://www.eventhouse.kr/site/index.php?fnum=322283",
-      "applyUrl": "https://www.eventhouse.kr/sites/fgo.php?fnum=322283-cf303091&go=2"
+      "url": "https://www.eventhouse.kr/site/index.php?fnum=322283"
     },
     {
       "uid": "eventhouse:321620",
@@ -578,8 +567,7 @@
       "requiresAuth": false,
       "requiresSns": true,
       "autoLevel": "manual_auth",
-      "url": "https://www.eventhouse.kr/site/index.php?fnum=321620",
-      "applyUrl": "https://www.eventhouse.kr/sites/fgo.php?fnum=321620-70d3d03f&go=2"
+      "url": "https://www.eventhouse.kr/site/index.php?fnum=321620"
     },
     {
       "uid": "eventhouse:322272",
@@ -598,8 +586,7 @@
       "requiresAuth": false,
       "requiresSns": false,
       "autoLevel": "assist_only",
-      "url": "https://www.eventhouse.kr/site/index.php?fnum=322272",
-      "applyUrl": "https://www.eventhouse.kr/sites/fgo.php?fnum=322272-6ea7bc3f&go=2"
+      "url": "https://www.eventhouse.kr/site/index.php?fnum=322272"
     },
     {
       "uid": "eventhouse:321935",
@@ -618,8 +605,7 @@
       "requiresAuth": false,
       "requiresSns": true,
       "autoLevel": "manual_auth",
-      "url": "https://www.eventhouse.kr/site/index.php?fnum=321935",
-      "applyUrl": "https://www.eventhouse.kr/sites/fgo.php?fnum=321935-2a315285&go=2"
+      "url": "https://www.eventhouse.kr/site/index.php?fnum=321935"
     },
     {
       "uid": "eventhouse:322204",
@@ -638,8 +624,7 @@
       "requiresAuth": false,
       "requiresSns": true,
       "autoLevel": "assist_only",
-      "url": "https://www.eventhouse.kr/site/index.php?fnum=322204",
-      "applyUrl": "https://www.eventhouse.kr/sites/fgo.php?fnum=322204-18f45fd8&go=2"
+      "url": "https://www.eventhouse.kr/site/index.php?fnum=322204"
     },
     {
       "uid": "eventhouse:321330",
@@ -658,8 +643,7 @@
       "requiresAuth": false,
       "requiresSns": false,
       "autoLevel": "assist_only",
-      "url": "https://www.eventhouse.kr/site/index.php?fnum=321330",
-      "applyUrl": "https://www.eventhouse.kr/sites/fgo.php?fnum=321330-55d76d8b&go=2"
+      "url": "https://www.eventhouse.kr/site/index.php?fnum=321330"
     },
     {
       "uid": "eventhouse:321706",
@@ -678,8 +662,7 @@
       "requiresAuth": false,
       "requiresSns": true,
       "autoLevel": "assist_only",
-      "url": "https://www.eventhouse.kr/site/index.php?fnum=321706",
-      "applyUrl": "https://www.eventhouse.kr/sites/fgo.php?fnum=321706-356bd957&go=2"
+      "url": "https://www.eventhouse.kr/site/index.php?fnum=321706"
     },
     {
       "uid": "eventhouse:322093",
@@ -698,8 +681,7 @@
       "requiresAuth": false,
       "requiresSns": true,
       "autoLevel": "manual_auth",
-      "url": "https://www.eventhouse.kr/site/index.php?fnum=322093",
-      "applyUrl": "https://www.eventhouse.kr/sites/fgo.php?fnum=322093-62d7d995&go=2"
+      "url": "https://www.eventhouse.kr/site/index.php?fnum=322093"
     },
     {
       "uid": "eventhouse:321832",
@@ -718,8 +700,7 @@
       "requiresAuth": false,
       "requiresSns": false,
       "autoLevel": "assist_only",
-      "url": "https://www.eventhouse.kr/site/index.php?fnum=321832",
-      "applyUrl": "https://www.eventhouse.kr/sites/fgo.php?fnum=321832-7f44e78e&go=2"
+      "url": "https://www.eventhouse.kr/site/index.php?fnum=321832"
     },
     {
       "uid": "eventhouse:322279",
@@ -738,8 +719,7 @@
       "requiresAuth": false,
       "requiresSns": false,
       "autoLevel": "assist_only",
-      "url": "https://www.eventhouse.kr/site/index.php?fnum=322279",
-      "applyUrl": "https://www.eventhouse.kr/sites/fgo.php?fnum=322279-621847fe&go=2"
+      "url": "https://www.eventhouse.kr/site/index.php?fnum=322279"
     },
     {
       "uid": "benefitmadang:bithumb-hometown-donation-event",
@@ -831,8 +811,7 @@
       "requiresAuth": false,
       "requiresSns": false,
       "autoLevel": "assist_only",
-      "url": "https://www.eventhouse.kr/site/index.php?fnum=321367",
-      "applyUrl": "https://www.eventhouse.kr/sites/fgo.php?fnum=321367-8fcea512&go=2"
+      "url": "https://www.eventhouse.kr/site/index.php?fnum=321367"
     },
     {
       "uid": "benefitmadang:starbucks-winter-e-frequency-2026",
@@ -905,8 +884,7 @@
       "requiresAuth": false,
       "requiresSns": false,
       "autoLevel": "assist_only",
-      "url": "https://www.eventhouse.kr/site/index.php?fnum=321655",
-      "applyUrl": "https://www.eventhouse.kr/sites/fgo.php?fnum=321655-574b1e3a&go=2"
+      "url": "https://www.eventhouse.kr/site/index.php?fnum=321655"
     },
     {
       "uid": "eventhouse:321751",
@@ -925,8 +903,7 @@
       "requiresAuth": false,
       "requiresSns": true,
       "autoLevel": "manual_auth",
-      "url": "https://www.eventhouse.kr/site/index.php?fnum=321751",
-      "applyUrl": "https://www.eventhouse.kr/sites/fgo.php?fnum=321751-209d6f86&go=2"
+      "url": "https://www.eventhouse.kr/site/index.php?fnum=321751"
     },
     {
       "uid": "eventhouse:322173",
@@ -944,8 +921,7 @@
       "requiresAuth": false,
       "requiresSns": false,
       "autoLevel": "assist_only",
-      "url": "https://www.eventhouse.kr/site/index.php?fnum=322173",
-      "applyUrl": "https://www.eventhouse.kr/sites/fgo.php?fnum=322173-5666d07c&go=2"
+      "url": "https://www.eventhouse.kr/site/index.php?fnum=322173"
     },
     {
       "uid": "eventhouse:322172",
@@ -964,8 +940,7 @@
       "requiresAuth": false,
       "requiresSns": true,
       "autoLevel": "manual_auth",
-      "url": "https://www.eventhouse.kr/site/index.php?fnum=322172",
-      "applyUrl": "https://www.eventhouse.kr/sites/fgo.php?fnum=322172-9722c154&go=2"
+      "url": "https://www.eventhouse.kr/site/index.php?fnum=322172"
     },
     {
       "uid": "eventhouse:321672",
@@ -984,8 +959,7 @@
       "requiresAuth": false,
       "requiresSns": false,
       "autoLevel": "assist_only",
-      "url": "https://www.eventhouse.kr/site/index.php?fnum=321672",
-      "applyUrl": "https://www.eventhouse.kr/sites/fgo.php?fnum=321672-a12f84ac&go=2"
+      "url": "https://www.eventhouse.kr/site/index.php?fnum=321672"
     },
     {
       "uid": "eventskr:207",
@@ -1022,8 +996,7 @@
       "requiresAuth": false,
       "requiresSns": false,
       "autoLevel": "assist_only",
-      "url": "https://www.eventhouse.kr/site/index.php?fnum=322168",
-      "applyUrl": "https://www.eventhouse.kr/sites/fgo.php?fnum=322168-1a8f9b96&go=2"
+      "url": "https://www.eventhouse.kr/site/index.php?fnum=322168"
     },
     {
       "uid": "eventhouse:321629",
@@ -1042,8 +1015,7 @@
       "requiresAuth": false,
       "requiresSns": false,
       "autoLevel": "assist_only",
-      "url": "https://www.eventhouse.kr/site/index.php?fnum=321629",
-      "applyUrl": "https://www.eventhouse.kr/sites/fgo.php?fnum=321629-41a8d6a2&go=2"
+      "url": "https://www.eventhouse.kr/site/index.php?fnum=321629"
     },
     {
       "uid": "eventhouse:321465",
@@ -1062,8 +1034,7 @@
       "requiresAuth": false,
       "requiresSns": false,
       "autoLevel": "assist_only",
-      "url": "https://www.eventhouse.kr/site/index.php?fnum=321465",
-      "applyUrl": "https://www.eventhouse.kr/sites/fgo.php?fnum=321465-9eb538d0&go=2"
+      "url": "https://www.eventhouse.kr/site/index.php?fnum=321465"
     },
     {
       "uid": "eventhouse:321641",
@@ -1082,8 +1053,7 @@
       "requiresAuth": false,
       "requiresSns": false,
       "autoLevel": "assist_only",
-      "url": "https://www.eventhouse.kr/site/index.php?fnum=321641",
-      "applyUrl": "https://www.eventhouse.kr/sites/fgo.php?fnum=321641-07b15fce&go=2"
+      "url": "https://www.eventhouse.kr/site/index.php?fnum=321641"
     },
     {
       "uid": "eventhouse:321680",
@@ -1102,8 +1072,7 @@
       "requiresAuth": false,
       "requiresSns": false,
       "autoLevel": "assist_only",
-      "url": "https://www.eventhouse.kr/site/index.php?fnum=321680",
-      "applyUrl": "https://www.eventhouse.kr/sites/fgo.php?fnum=321680-6045b9e6&go=2"
+      "url": "https://www.eventhouse.kr/site/index.php?fnum=321680"
     },
     {
       "uid": "eventhouse:321760",
@@ -1122,8 +1091,7 @@
       "requiresAuth": false,
       "requiresSns": true,
       "autoLevel": "manual_auth",
-      "url": "https://www.eventhouse.kr/site/index.php?fnum=321760",
-      "applyUrl": "https://www.eventhouse.kr/sites/fgo.php?fnum=321760-d731788a&go=2"
+      "url": "https://www.eventhouse.kr/site/index.php?fnum=321760"
     },
     {
       "uid": "eventhouse:321755",
@@ -1142,8 +1110,7 @@
       "requiresAuth": false,
       "requiresSns": true,
       "autoLevel": "manual_auth",
-      "url": "https://www.eventhouse.kr/site/index.php?fnum=321755",
-      "applyUrl": "https://www.eventhouse.kr/sites/fgo.php?fnum=321755-ef00b84b&go=2"
+      "url": "https://www.eventhouse.kr/site/index.php?fnum=321755"
     },
     {
       "uid": "benefitmadang:kbank-ceo-fortune-calendar",
@@ -1181,8 +1148,7 @@
       "requiresAuth": false,
       "requiresSns": true,
       "autoLevel": "manual_auth",
-      "url": "https://www.eventhouse.kr/site/index.php?fnum=321665",
-      "applyUrl": "https://www.eventhouse.kr/sites/fgo.php?fnum=321665-f631988b&go=2"
+      "url": "https://www.eventhouse.kr/site/index.php?fnum=321665"
     },
     {
       "uid": "eventhouse:321847",
@@ -1201,8 +1167,7 @@
       "requiresAuth": false,
       "requiresSns": false,
       "autoLevel": "assist_only",
-      "url": "https://www.eventhouse.kr/site/index.php?fnum=321847",
-      "applyUrl": "https://www.eventhouse.kr/sites/fgo.php?fnum=321847-18aa5e9b&go=2"
+      "url": "https://www.eventhouse.kr/site/index.php?fnum=321847"
     },
     {
       "uid": "eventhouse:322212",
@@ -1221,8 +1186,7 @@
       "requiresAuth": false,
       "requiresSns": false,
       "autoLevel": "assist_only",
-      "url": "https://www.eventhouse.kr/site/index.php?fnum=322212",
-      "applyUrl": "https://www.eventhouse.kr/sites/fgo.php?fnum=322212-777bb58f&go=2"
+      "url": "https://www.eventhouse.kr/site/index.php?fnum=322212"
     },
     {
       "uid": "eventhouse:322332",
@@ -1241,8 +1205,7 @@
       "requiresAuth": false,
       "requiresSns": true,
       "autoLevel": "manual_auth",
-      "url": "https://www.eventhouse.kr/site/index.php?fnum=322332",
-      "applyUrl": "https://www.eventhouse.kr/sites/fgo.php?fnum=322332-7c89d913&go=2"
+      "url": "https://www.eventhouse.kr/site/index.php?fnum=322332"
     },
     {
       "uid": "benefitmadang:hana-play-dec-attendance-2026",
@@ -1277,8 +1240,7 @@
       "requiresAuth": false,
       "requiresSns": false,
       "autoLevel": "manual_auth",
-      "url": "https://www.eventhouse.kr/site/index.php?fnum=321816",
-      "applyUrl": "https://www.eventhouse.kr/sites/fgo.php?fnum=321816-619ce137&go=2"
+      "url": "https://www.eventhouse.kr/site/index.php?fnum=321816"
     },
     {
       "uid": "eventhouse:321945",
@@ -1297,8 +1259,7 @@
       "requiresAuth": false,
       "requiresSns": false,
       "autoLevel": "manual_auth",
-      "url": "https://www.eventhouse.kr/site/index.php?fnum=321945",
-      "applyUrl": "https://www.eventhouse.kr/sites/fgo.php?fnum=321945-68c50fb8&go=2"
+      "url": "https://www.eventhouse.kr/site/index.php?fnum=321945"
     },
     {
       "uid": "eventhouse:321626",
@@ -1317,8 +1278,7 @@
       "requiresAuth": false,
       "requiresSns": true,
       "autoLevel": "manual_auth",
-      "url": "https://www.eventhouse.kr/site/index.php?fnum=321626",
-      "applyUrl": "https://www.eventhouse.kr/sites/fgo.php?fnum=321626-398d3522&go=2"
+      "url": "https://www.eventhouse.kr/site/index.php?fnum=321626"
     },
     {
       "uid": "eventskr:383",
@@ -1408,8 +1368,7 @@
       "requiresAuth": false,
       "requiresSns": false,
       "autoLevel": "assist_only",
-      "url": "https://www.eventhouse.kr/site/index.php?fnum=322088",
-      "applyUrl": "https://www.eventhouse.kr/sites/fgo.php?fnum=322088-d74dbfe7&go=2"
+      "url": "https://www.eventhouse.kr/site/index.php?fnum=322088"
     },
     {
       "uid": "eventhouse:321887",
@@ -1428,8 +1387,7 @@
       "requiresAuth": false,
       "requiresSns": true,
       "autoLevel": "manual_auth",
-      "url": "https://www.eventhouse.kr/site/index.php?fnum=321887",
-      "applyUrl": "https://www.eventhouse.kr/sites/fgo.php?fnum=321887-aea793dc&go=2"
+      "url": "https://www.eventhouse.kr/site/index.php?fnum=321887"
     },
     {
       "uid": "eventhouse:322324",
@@ -1447,8 +1405,7 @@
       "requiresAuth": false,
       "requiresSns": true,
       "autoLevel": "manual_auth",
-      "url": "https://www.eventhouse.kr/site/index.php?fnum=322324",
-      "applyUrl": "https://www.eventhouse.kr/sites/fgo.php?fnum=322324-a325faa2&go=2"
+      "url": "https://www.eventhouse.kr/site/index.php?fnum=322324"
     },
     {
       "uid": "eventhouse:322331",
@@ -1467,8 +1424,7 @@
       "requiresAuth": false,
       "requiresSns": true,
       "autoLevel": "manual_auth",
-      "url": "https://www.eventhouse.kr/site/index.php?fnum=322331",
-      "applyUrl": "https://www.eventhouse.kr/sites/fgo.php?fnum=322331-b146d408&go=2"
+      "url": "https://www.eventhouse.kr/site/index.php?fnum=322331"
     },
     {
       "uid": "eventhouse:321762",
@@ -1487,8 +1443,7 @@
       "requiresAuth": false,
       "requiresSns": false,
       "autoLevel": "assist_only",
-      "url": "https://www.eventhouse.kr/site/index.php?fnum=321762",
-      "applyUrl": "https://www.eventhouse.kr/sites/fgo.php?fnum=321762-dc5f27dc&go=2"
+      "url": "https://www.eventhouse.kr/site/index.php?fnum=321762"
     },
     {
       "uid": "eventhouse:322165",
@@ -1507,8 +1462,7 @@
       "requiresAuth": false,
       "requiresSns": true,
       "autoLevel": "manual_auth",
-      "url": "https://www.eventhouse.kr/site/index.php?fnum=322165",
-      "applyUrl": "https://www.eventhouse.kr/sites/fgo.php?fnum=322165-ee67cc64&go=2"
+      "url": "https://www.eventhouse.kr/site/index.php?fnum=322165"
     },
     {
       "uid": "benefitmadang:seoul-on-mvoting-open-event-2026",
@@ -1543,8 +1497,7 @@
       "requiresAuth": false,
       "requiresSns": false,
       "autoLevel": "assist_only",
-      "url": "https://www.eventhouse.kr/site/index.php?fnum=321936",
-      "applyUrl": "https://www.eventhouse.kr/sites/fgo.php?fnum=321936-d0875c3d&go=2"
+      "url": "https://www.eventhouse.kr/site/index.php?fnum=321936"
     },
     {
       "uid": "benefitmadang:wooricard-woowon-volleyball-invite-3rd-round",
@@ -1579,8 +1532,7 @@
       "requiresAuth": false,
       "requiresSns": true,
       "autoLevel": "manual_auth",
-      "url": "https://www.eventhouse.kr/site/index.php?fnum=322317",
-      "applyUrl": "https://www.eventhouse.kr/sites/fgo.php?fnum=322317-0263ae03&go=2"
+      "url": "https://www.eventhouse.kr/site/index.php?fnum=322317"
     },
     {
       "uid": "benefitmadang:shinhancard-doomsday-check-goods-2027",
@@ -1703,8 +1655,7 @@
       "requiresAuth": false,
       "requiresSns": false,
       "autoLevel": "assist_only",
-      "url": "https://www.eventhouse.kr/site/index.php?fnum=321555",
-      "applyUrl": "https://www.eventhouse.kr/sites/fgo.php?fnum=321555-e837c6ff&go=2"
+      "url": "https://www.eventhouse.kr/site/index.php?fnum=321555"
     },
     {
       "uid": "benefitmadang:seoul-plaza-skating-rink-2026-27",
